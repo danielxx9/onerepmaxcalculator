@@ -211,3 +211,5 @@ tbody tr:hover { background: var(--accent-2); }
   border-top: 1px solid var(--line);
   padding-top: 3rem;
 }
+/* --- audit fix: cta-box h2 (heading-level fix) --- */
+.cta-box h2{margin:0 0 1rem 0;padding-bottom:0;border-bottom:none;font-size:1.4rem;}

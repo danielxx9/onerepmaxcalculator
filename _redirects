@@ -1,0 +1,91 @@
+# Cloudflare Pages _redirects — executed top to bottom, first match wins.
+# Restores the 8 pre-launch article URLs (4 forms each) with 301s to the current slugs.
+# Without these, Google reports 4x Not found (404) + 4x Alternative page with proper canonical tag.
+#
+# NOTE: do NOT duplicate dashboard/redirect-rules entries here for the 4 retired calculator
+# URLs (they already 301 to /#tab=...) — keep those where they are; this file only adds rules.
+
+# ---- old article set (deployed Oct 27 - Nov 6, removed Nov 6) ----
+/01-what-is-a-one-rep-max-1rm.html                       /articles/what-is-1rm                    301
+/01-what-is-a-one-rep-max-1rm                            /articles/what-is-1rm                    301
+/articles/01-what-is-a-one-rep-max-1rm.html              /articles/what-is-1rm                    301
+/articles/01-what-is-a-one-rep-max-1rm                   /articles/what-is-1rm                    301
+
+/02-how-to-test-your-1rm-safely.html                     /articles/how-to-test-1rm-safely         301
+/02-how-to-test-your-1rm-safely                          /articles/how-to-test-1rm-safely         301
+/articles/02-how-to-test-your-1rm-safely.html            /articles/how-to-test-1rm-safely         301
+/articles/02-how-to-test-your-1rm-safely                 /articles/how-to-test-1rm-safely         301
+
+/03-epley-vs-brzycki-which-1rm-formula.html              /articles/epley-vs-brzycki               301
+/03-epley-vs-brzycki-which-1rm-formula                   /articles/epley-vs-brzycki               301
+/articles/03-epley-vs-brzycki-which-1rm-formula.html     /articles/epley-vs-brzycki               301
+/articles/03-epley-vs-brzycki-which-1rm-formula          /articles/epley-vs-brzycki               301
+
+/04-how-accurate-are-1rm-calculators.html                /articles/how-accurate-are-1rm-calculators  301
+/04-how-accurate-are-1rm-calculators                     /articles/how-accurate-are-1rm-calculators  301
+/articles/04-how-accurate-are-1rm-calculators.html       /articles/how-accurate-are-1rm-calculators  301
+/articles/04-how-accurate-are-1rm-calculators            /articles/how-accurate-are-1rm-calculators  301
+
+/05-is-1rm-testing-safe-for-beginners.html               /articles/is-1rm-testing-safe-for-beginners  301
+/05-is-1rm-testing-safe-for-beginners                    /articles/is-1rm-testing-safe-for-beginners  301
+/articles/05-is-1rm-testing-safe-for-beginners.html      /articles/is-1rm-testing-safe-for-beginners  301
+/articles/05-is-1rm-testing-safe-for-beginners           /articles/is-1rm-testing-safe-for-beginners  301
+
+/06-how-to-calculate-and-increase-bench-press-1rm.html   /articles/how-to-calculate-bench-press-1rm  301
+/06-how-to-calculate-and-increase-bench-press-1rm        /articles/how-to-calculate-bench-press-1rm  301
+/articles/06-how-to-calculate-and-increase-bench-press-1rm.html  /articles/how-to-calculate-bench-press-1rm  301
+/articles/06-how-to-calculate-and-increase-bench-press-1rm       /articles/how-to-calculate-bench-press-1rm  301
+
+/07-how-to-calculate-and-increase-squat-1rm.html         /articles/how-to-calculate-squat-1rm     301
+/07-how-to-calculate-and-increase-squat-1rm              /articles/how-to-calculate-squat-1rm     301
+/articles/07-how-to-calculate-and-increase-squat-1rm.html  /articles/how-to-calculate-squat-1rm   301
+/articles/07-how-to-calculate-and-increase-squat-1rm     /articles/how-to-calculate-squat-1rm     301
+
+/08-how-to-calculate-and-increase-deadlift-1rm.html      /articles/how-to-calculate-deadlift-1rm  301
+/08-how-to-calculate-and-increase-deadlift-1rm           /articles/how-to-calculate-deadlift-1rm  301
+/articles/08-how-to-calculate-and-increase-deadlift-1rm.html  /articles/how-to-calculate-deadlift-1rm  301
+/articles/08-how-to-calculate-and-increase-deadlift-1rm  /articles/how-to-calculate-deadlift-1rm  301
+
+# ---- structural leftovers ----
+/index.html                                              /                                        301
+/articles.html                                           /articles/                               301
+
+# ---- standalone tool pages removed (duplicates of the homepage SPA) ----
+# each 301s to the homepage with the tool's tab pre-opened (#tab=...)
+/bodyweight-ratio-calculator /#tab=ratio 301
+/bulk-session-calculator /#tab=bulk 301
+/calculator-reference /#tab=selftest 301
+/calculator-settings /#tab=settings 301
+/competition-attempts /#tab=attempts 301
+/data-export /#tab=data 301
+/goal-tracker /#tab=goal 301
+/lifter-archetype-calculator /#tab=imbalance 301
+/lifter-comparison /#tab=compare 301
+/lifter-profile /#tab=profile 301
+/meet-day-mode /#tab=meet 301
+/meet-planner /#tab=planner 301
+/milestone-badges /#tab=badges 301
+/percentage-calculator /#tab=percent 301
+/plate-game /#tab=game 301
+/program-builder /#tab=builder 301
+/program-generator /#tab=program 301
+/progress-forecast /#tab=forecast 301
+/readiness-calculator /#tab=readiness 301
+/recovery-score /#tab=fatigue 301
+/rep-max-calculator /#tab=repmax 301
+/rest-timer /#tab=timer 301
+/smart-plate-loader /#tab=loader 301
+/strength-percentile /#tab=percentile 301
+/strength-standards-calculator /#tab=standards 301
+/training-log /#tab=log 301
+/training-max-calculator /#tab=tm 301
+/velocity-1rm-calculator /#tab=velocity 301
+/warm-up-calculator /#tab=warmup 301
+/weak-point-finder /#tab=weak 301
+/weight-converter /#tab=convert 301
+
+# ---- retired calculator URLs (Nov 10 crawl: live 200 SPA duplicates, listed in live sitemap) ----
+/1rm-calculator /#tab=1rm 301
+/plate-calculator /#tab=plate 301
+/training-tracker /#tab=tracker 301
+/wilks-dots-calculator /#tab=score 301
