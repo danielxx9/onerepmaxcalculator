@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentage of 1RM Calculator and Training Load Chart</title>
+<meta name="description" content="Turn your 1RM into a full percentage load chart - standard steps or your own like 72.5 and 87.5 percent, rounded to your plates. Kg and lb, free.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/percentage-calculator">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/percentage-calculator">
+<meta property="og:title" content="Percentage of 1RM Calculator and Training Load Chart">
+<meta property="og:description" content="Turn your 1RM into a full percentage load chart - standard steps or your own like 72.5 and 87.5 percent, rounded to your plates. Kg and lb, free.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Percentage of 1RM Calculator and Training Load Chart">
+<meta name="twitter:description" content="Turn your 1RM into a full percentage load chart - standard steps or your own like 72.5 and 87.5 percent, rounded to your plates. Kg and lb, free.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Percentage Calculator","url":"https://onerepmaxcalculator.me/tools/percentage-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Turn your 1RM into a full percentage load chart - standard steps or your own like 72.5 and 87.5 percent, rounded to your plates. Kg and lb, free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Percentage Calculator","item":"https://onerepmaxcalculator.me/tools/percentage-calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should percentages be based on a training max instead?","acceptedAnswer":{"@type":"Answer","text":"Many programs deliberately use 90 percent of your true 1RM as a training max so daily percentages land at manageable efforts. Enter whichever base your program specifies - the math is identical, and the training max calculator builds that base for you."}},{"@type":"Question","name":"Why do my loaded numbers differ slightly from the program sheet?","acceptedAnswer":{"@type":"Answer","text":"Programs assume unrounded decimals; bars have fixed plate increments. A 142.3 kg target rounded to 142.5 kg is 0.1 percent off - far inside the tolerance any training effect cares about."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="percent">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Percentage Calculator
+  </div>
+
+  <h1>Percentage Calculator</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">Percentage-based training is the common language of strength programming. Programs from 5/3/1-style monthly progressions to peaking blocks prescribe work as percentages of 1RM because percentages scale automatically as your max grows - the plan does not need rewriting after every personal record. This calculator turns a single 1RM input into the full loading table: 95, 90, 85, 80, 75, 70, 65 and 60 percent, each rounded to the plate increments you actually use.</p>
+
+    <section class="tab-panel tool-panel" id="panel-percent" role="tabpanel" aria-label="Percentage Calculator">
+<div class="grid">
+    <div class="card">
+      <label>One Rep Max (<span class="u"></span>)
+        <input type="number" id="pc-1rm" step="0.5" min="0.01" value="100">
+      </label>
+      <label>Rounding increment
+        <select id="pc-round"></select>
+      </label>
+      <label>Percentages</label>
+      <div id="pc-checkboxes" class="checkgrid"></div>
+      <label style="margin-top:.5rem;">Custom percentages (comma separated, &le;100)
+        <input type="text" id="pc-custom" placeholder="e.g. 72.5, 87.5">
+      </label>
+      <label>Estimate reps with formula
+        <select id="pc-formula"></select>
+      </label>
+      <div class="row no-print">
+        <button data-copy-table="#pc-table-wrap">Copy table</button>
+        <button data-csv-table="#pc-table-wrap" data-filename="percentage-table.csv">Export CSV</button>
+        <button id="pc-share-card">Share card</button>
+        <button id="pc-print">Print</button>
+      </div>
+      <p id="pc-error" class="error" role="alert"></p>
+    </div>
+    <div class="card">
+      <p id="pc-summary" class="muted"></p>
+      <div class="table-scroll" id="pc-table-wrap"></div>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=percent">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Percentage Calculator</h2>
+    <ol>
+      <li>Enter your current 1RM - a tested max, or an estimate from the one rep max calculator.</li>
+      <li>Set your rounding step; 2.5 kg or 5 lb is typical.</li>
+      <li>Add custom percentages if your program uses them, for example 72.5, 87.5 - they appear as extra rows.</li>
+      <li>Read or export the table and use its loads for each intensity block; re-run it after every genuine PR.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>The rounding matters more than most lifters expect. A prescription of 82.5 percent of a 172.5 kg max is 142.3 kg - a number that does not exist on your bar. Rounding to real plate combinations keeps the intended intensity close enough while making every session load executable in seconds.</p>
+    <p>Programs also invent their own percentages - 72.5 percent top sets, 87.5 percent back-offs - so the calculator takes a custom list as well. Type the percentages your program uses and the chart returns exactly those rows instead of the standard ladder.</p>
+
+    <h2>Worked example</h2>
+    <p>With a 160 kg 1RM and 2.5 kg rounding: 90 percent gives 144 kg, which loads as 145 kg; 80 percent gives 128 kg, which rounds to 127.5 kg; a custom 72.5 percent row reads 115 kg; 70 percent gives 112.5 kg for volume fives; and 60 percent gives 95 kg for back-off sets.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>Should percentages be based on a training max instead?</summary><p>Many programs deliberately use 90 percent of your true 1RM as a training max so daily percentages land at manageable efforts. Enter whichever base your program specifies - the math is identical, and the training max calculator builds that base for you.</p></details>
+      <details><summary>Why do my loaded numbers differ slightly from the program sheet?</summary><p>Programs assume unrounded decimals; bars have fixed plate increments. A 142.3 kg target rounded to 142.5 kg is 0.1 percent off - far inside the tolerance any training effect cares about.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/1rm-calculator">One Rep Max Calculator</a><span>Estimate your one rep max from any weight and reps set with 7 validated formulas. Kg and lb, percentage table included. Free, instant, no sign-up.</span></li>
+      <li><a href="/tools/plate-calculator">Plate Calculator</a><span>Work out exactly which plates to load per side for any target weight, including bar weight and kg/lb plate sets. Free, instant, no ads.</span></li>
+      <li><a href="/tools/training-max-calculator">Training Max Calculator</a><span>Compute a sustainable training max from your true 1RM, with loading at TM percentages and clear guidance on when to reset it. Kg and lb, free.</span></li>
+      <li><a href="/tools/program-generator">Program Generator</a><span>Generate a full training block from your maxes in four styles - Linear, 5/3/1, GZCLP, PHUL - with every load computed and exportable as CSV. Free.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

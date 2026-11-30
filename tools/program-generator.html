@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powerlifting Program Generator - Block From One 1RM</title>
+<meta name="description" content="Generate a full training block from your maxes in four styles - Linear, 5/3/1, GZCLP, PHUL - with every load computed and exportable as CSV. Free.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/program-generator">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/program-generator">
+<meta property="og:title" content="Powerlifting Program Generator - Block From One 1RM">
+<meta property="og:description" content="Generate a full training block from your maxes in four styles - Linear, 5/3/1, GZCLP, PHUL - with every load computed and exportable as CSV. Free.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Powerlifting Program Generator - Block From One 1RM">
+<meta name="twitter:description" content="Generate a full training block from your maxes in four styles - Linear, 5/3/1, GZCLP, PHUL - with every load computed and exportable as CSV. Free.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Program Generator","url":"https://onerepmaxcalculator.me/tools/program-generator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Generate a full training block from your maxes in four styles - Linear, 5/3/1, GZCLP, PHUL - with every load computed and exportable as CSV. Free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Program Generator","item":"https://onerepmaxcalculator.me/tools/program-generator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which style should a beginner pick?","acceptedAnswer":{"@type":"Answer","text":"Linear progression is the sensible default for a first year of training - simple weekly loading on the big lifts - with GZCLP as the common next step when linear progress stalls. 5/3/1 and PHUL suit lifters who want monthly progression or more hypertrophy volume."}},{"@type":"Question","name":"Can I edit the generated program?","acceptedAnswer":{"@type":"Answer","text":"Yes - export it as CSV and edit anywhere, or rebuild the parts you want to change in the program builder, which takes the same maxes and gives you set-by-set control."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="program">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Program Generator
+  </div>
+
+  <h1>Program Generator</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">A percentage-based program is only as good as its arithmetic, and doing that arithmetic for four lifts across twelve weeks is a spreadsheet afternoon. This generator removes the spreadsheet: pick a style, set the block length, enter your current maxes, and it writes out the whole program with every session load computed and rounded to your plates.</p>
+
+    <section class="tab-panel tool-panel" id="panel-program" role="tabpanel" aria-label="Program Generator">
+<div class="grid">
+    <div class="card">
+      <label>Program
+        <select id="pg-style">
+          <option value="lp">Linear Progression (Starting Strength style)</option>
+          <option value="531">5/3/1 (Wendler)</option>
+          <option value="gzclp">GZCLP</option>
+          <option value="phul">PHUL (Upper / Lower)</option>
+        </select>
+      </label>
+      <label>Weeks to generate
+        <input type="number" id="pg-weeks" min="1" max="16" step="1" value="4">
+      </label>
+      <h3>Training maxes (<span class="u"></span>)</h3>
+      <label>Squat
+        <input type="number" id="pg-squat" step="0.5" min="0" value="160">
+      </label>
+      <label>Bench press
+        <input type="number" id="pg-bench" step="0.5" min="0" value="120">
+      </label>
+      <label>Deadlift
+        <input type="number" id="pg-dead" step="0.5" min="0" value="200">
+      </label>
+      <label>Overhead press
+        <input type="number" id="pg-press" step="0.5" min="0" value="70">
+      </label>
+      <div class="row no-print">
+        <button id="pg-use-prs">Fill from tracker PRs</button>
+        <button id="pg-csv">Export CSV</button>
+        <button id="pg-print">Print</button>
+      </div>
+      <p id="pg-error" class="error" role="alert"></p>
+      <p class="muted">Training maxes drive the loads. If you don't have tested maxes, run the
+        1RM calculator or the tracker first &mdash; the numbers here are the ones you'll actually
+        put on the bar, so accuracy matters. Leave a field empty to skip that lift.</p>
+    </div>
+    <div class="card">
+      <p id="pg-summary" class="muted"></p>
+      <div id="pg-table-wrap"></div>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=program">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Program Generator</h2>
+    <ol>
+      <li>Pick a program style: Linear, 5/3/1, GZCLP or PHUL - the style sets the weekly structure and progression rules.</li>
+      <li>Set the block length in weeks (four is the default preview; longer blocks work the same way).</li>
+      <li>Enter your current maxes for squat, bench, deadlift and overhead press - or click 'Fill from tracker PRs' if you log here.</li>
+      <li>Export the generated block as CSV, or follow week one directly: every load is already rounded to your plate increments.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>Four proven structures are available: Linear Progression in the Starting-Strength mould for newer lifters, 5/3/1 in Wendler's training-max tradition, GZCLP for lifters past the linear window who still want rapid weekly structure, and PHUL for a hypertrophy-flavoured upper/lower split. The same maxes feed every style, so you can generate two and compare the first month side by side before committing.</p>
+    <p>Your maxes can be filled automatically from the site's tracker if you have been logging, and the finished program exports as CSV so it can live in a spreadsheet, a training log, or the program builder where you want to edit it further.</p>
+
+    <h2>Worked example</h2>
+    <p>Choose 5/3/1 style with a 160 kg squat. The training max is 90 percent - 144 kg, which the generator rounds to 145 kg - and week one's three work sets land at about 95, 110 and 122.5 kg (65, 75 and 85 percent of the TM). Those numbers are already plate-rounded, so week one is executable the moment it is generated.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>Which style should a beginner pick?</summary><p>Linear progression is the sensible default for a first year of training - simple weekly loading on the big lifts - with GZCLP as the common next step when linear progress stalls. 5/3/1 and PHUL suit lifters who want monthly progression or more hypertrophy volume.</p></details>
+      <details><summary>Can I edit the generated program?</summary><p>Yes - export it as CSV and edit anywhere, or rebuild the parts you want to change in the program builder, which takes the same maxes and gives you set-by-set control.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/training-max-calculator">Training Max Calculator</a><span>Compute a sustainable training max from your true 1RM, with loading at TM percentages and clear guidance on when to reset it. Kg and lb, free.</span></li>
+      <li><a href="/tools/program-builder">Program Builder</a><span>Build a custom block set by set - 5/3/1, percentage volume-to-peak, or RPE-based - with every load computed for your maxes. Free.</span></li>
+      <li><a href="/tools/percentage-calculator">Percentage Calculator</a><span>Turn your 1RM into a full percentage load chart - standard steps or your own like 72.5 and 87.5 percent, rounded to your plates. Kg and lb, free.</span></li>
+      <li><a href="/tools/1rm-calculator">One Rep Max Calculator</a><span>Estimate your one rep max from any weight and reps set with 7 validated formulas. Kg and lb, percentage table included. Free, instant, no sign-up.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

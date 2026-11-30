@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velocity-Based 1RM Calculator - Bar Speed Zones</title>
+<meta name="description" content="Estimate your 1RM from bar speed: log load and mean velocity per set against your lift's minimum-velocity threshold. Free.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/velocity-1rm-calculator">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/velocity-1rm-calculator">
+<meta property="og:title" content="Velocity-Based 1RM Calculator - Bar Speed Zones">
+<meta property="og:description" content="Estimate your 1RM from bar speed: log load and mean velocity per set against your lift's minimum-velocity threshold. Free.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Velocity-Based 1RM Calculator - Bar Speed Zones">
+<meta name="twitter:description" content="Estimate your 1RM from bar speed: log load and mean velocity per set against your lift's minimum-velocity threshold. Free.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Velocity-Based 1RM","url":"https://onerepmaxcalculator.me/tools/velocity-1rm-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Estimate your 1RM from bar speed: log load and mean velocity per set against your lift's minimum-velocity threshold. Free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Velocity-Based 1RM","item":"https://onerepmaxcalculator.me/tools/velocity-1rm-calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a special device to measure bar speed?","acceptedAnswer":{"@type":"Answer","text":"A dedicated linear transducer or phone app is easiest, but even slow-motion video with a known distance in frame gives workable mean-velocity estimates. Consistency of measurement method matters more than the device's brand."}},{"@type":"Question","name":"Why is the minimum-velocity threshold different for each lift?","acceptedAnswer":{"@type":"Answer","text":"Because the lifts fail differently: a squat can slow to a near-stop and still be finished, while a bench press that drops below roughly 0.17 m/s is usually coming down. The defaults encode those differences; test your own if your technique or equipment differs."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="velocity">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Velocity-Based 1RM
+  </div>
+
+  <h1>Velocity-Based 1RM</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">Bar speed is the most honest feedback in strength training: a load that moves fast is light for you today, and a load that grinds is not - regardless of what the program sheet says. Velocity-based training (VBT) turns that feedback into numbers, and the key number is the minimum velocity threshold (MVT): the bar speed below which a lift stops being a clean rep.</p>
+
+    <section class="tab-panel tool-panel" id="panel-velocity" role="tabpanel" aria-label="Velocity-Based 1RM">
+<div class="grid">
+    <div class="card">
+      <label>Lift
+        <select id="ve-lift">
+          <option value="0.30">Squat (min. velocity 0.30 m/s)</option>
+          <option value="0.17" selected>Bench press (0.17 m/s)</option>
+          <option value="0.15">Deadlift (0.15 m/s)</option>
+          <option value="0.19">Overhead press (0.19 m/s)</option>
+          <option value="custom">Custom</option>
+        </select>
+      </label>
+      <label>Minimum velocity threshold (m/s)<input type="number" id="ve-mvt" step="0.01" min="0.05" max="1" value="0.17"></label>
+      <h3>Sets (load and mean bar speed)</h3>
+      <div id="ve-rows"></div>
+      <div class="row no-print"><button id="ve-add">Add set</button><button id="ve-demo">Load example</button></div>
+      <p class="muted" style="font-size:.8rem;">Use a velocity tracker or app to measure mean concentric velocity. Enter at least 2 sets at different weights, ideally 4+ from light to heavy.</p>
+      <p id="ve-error" class="error" role="alert"></p>
+    </div>
+    <div class="card">
+      <div class="big" id="ve-result">&mdash;</div>
+      <p id="ve-summary" class="muted"></p>
+      <div id="ve-chart"></div>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=velocity">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Velocity-Based 1RM</h2>
+    <ol>
+      <li>Pick the lift - or choose Custom and enter your own minimum-velocity threshold.</li>
+      <li>Add each heavy set with its load and mean bar speed; 'Load example' fills a sample session so you can see the shape of the data.</li>
+      <li>Read the estimated 1RM and the load-velocity picture across your sets.</li>
+      <li>Use the result to set the day's loads: keep working sets at velocities comfortably above MVT, and treat a set near MVT as your near-max proxy.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>This velocity-based 1RM calculator takes your sets - load plus mean bar speed for each - and estimates your 1RM relative to your lift's MVT. Each lift has its own threshold, because a squat grinds much further past its sticking point than a bench press can: the tool ships sensible defaults (squat 0.30 m/s, bench press 0.17, deadlift 0.15, overhead press 0.19) and a custom option for your own testing.</p>
+    <p>The practical payoff is autoregulation: on a good day the same prescribed load moves faster and the estimate says you have room; on a bad day the bar slows and the loads should come down before grinding does the damage.</p>
+
+    <h2>Worked example</h2>
+    <p>Bench press with the default MVT of 0.17 m/s: a session of 100 kg at 0.45 m/s, 120 kg at 0.30 and 130 kg at 0.20 shows the last set sitting just above threshold - a near-max proxy today - while anything that crawls below 0.17 is no longer a clean single. The estimate updates as the speeds come in, so the day's top set can be chosen on velocity instead of ego.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>Do I need a special device to measure bar speed?</summary><p>A dedicated linear transducer or phone app is easiest, but even slow-motion video with a known distance in frame gives workable mean-velocity estimates. Consistency of measurement method matters more than the device's brand.</p></details>
+      <details><summary>Why is the minimum-velocity threshold different for each lift?</summary><p>Because the lifts fail differently: a squat can slow to a near-stop and still be finished, while a bench press that drops below roughly 0.17 m/s is usually coming down. The defaults encode those differences; test your own if your technique or equipment differs.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/1rm-calculator">One Rep Max Calculator</a><span>Estimate your one rep max from any weight and reps set with 7 validated formulas. Kg and lb, percentage table included. Free, instant, no sign-up.</span></li>
+      <li><a href="/tools/readiness-calculator">Readiness-Adjusted 1RM</a><span>Enter the set you planned and how you actually feel - sleep, stress, soreness - and get today's working loads adjusted to match. Kg and lb, free.</span></li>
+      <li><a href="/tools/percentage-calculator">Percentage Calculator</a><span>Turn your 1RM into a full percentage load chart - standard steps or your own like 72.5 and 87.5 percent, rounded to your plates. Kg and lb, free.</span></li>
+      <li><a href="/tools/recovery-score">Fatigue & Recovery Score</a><span>Score fatigue across sleep, soreness, stress, motivation and your last session's effort, and see when a deload actually pays for itself. Free, no account.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wilks, DOTS and IPF GL Calculator - Score Any Total</title>
+<meta name="description" content="Score any total with Wilks (2020 revision), DOTS and IPF GL points side by side, so you always use the system your meet or leaderboard requires. Free.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/wilks-dots-calculator">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/wilks-dots-calculator">
+<meta property="og:title" content="Wilks, DOTS and IPF GL Calculator - Score Any Total">
+<meta property="og:description" content="Score any total with Wilks (2020 revision), DOTS and IPF GL points side by side, so you always use the system your meet or leaderboard requires. Free.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wilks, DOTS and IPF GL Calculator - Score Any Total">
+<meta name="twitter:description" content="Score any total with Wilks (2020 revision), DOTS and IPF GL points side by side, so you always use the system your meet or leaderboard requires. Free.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Wilks / DOTS / IPF GL Calculator","url":"https://onerepmaxcalculator.me/tools/wilks-dots-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Score any total with Wilks (2020 revision), DOTS and IPF GL points side by side, so you always use the system your meet or leaderboard requires. Free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Wilks / DOTS / IPF GL Calculator","item":"https://onerepmaxcalculator.me/tools/wilks-dots-calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which scoring system should I use?","acceptedAnswer":{"@type":"Answer","text":"Use whichever your meet sheet or leaderboard specifies: IPF GL for IPF-affiliated events, DOTS for most other federations and unsanctioned meets, the Wilks 2020 revision where a gym or older system still uses it. Never mix systems in one ranking."}},{"@type":"Question","name":"Why do the three scores not match?","acceptedAnswer":{"@type":"Answer","text":"They are different scales built on different coefficient curves, not better or worse versions of the same number. Compare a lifter only against scores from the same system; the implied ranking is usually similar, the absolute values never are."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="score">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Wilks / DOTS / IPF GL Calculator
+  </div>
+
+  <h1>Wilks / DOTS / IPF GL Calculator</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">Powerlifting needs a single number that compares lifters of different bodyweights - and, fairly, of different sexes - because a 500 kg total means something entirely different from a 63 kg lifter than from a 120 kg lifter. Three scoring systems do that job, and which one applies depends on who is running the meet or the leaderboard: the Wilks 2020 revision (coefficients applied through a 600 multiplier) is the updated classic many gyms still use; DOTS - 500 times a fourth-degree bodyweight polynomial - is the open system used by OpenPowerlifting and most non-IPF federations; and IPF GL points are official for IPF-affiliated competitions under the 2020 coefficients.</p>
+
+    <section class="tab-panel tool-panel" id="panel-score" role="tabpanel" aria-label="Wilks / DOTS / IPF GL Calculator">
+<div class="grid">
+    <div class="card">
+      <label>Scoring system
+        <select id="sc-system">
+          <option value="wilks">Wilks (2020 coefficients)</option>
+          <option value="dots">DOTS</option>
+          <option value="ipfgl">IPF GL Points</option>
+        </select>
+      </label>
+      <label id="sc-event-wrap">IPF GL event
+        <select id="sc-event">
+          <option value="classic_pl">Classic (raw) powerlifting</option>
+          <option value="equipped_pl">Equipped powerlifting</option>
+          <option value="classic_bp">Classic bench press only</option>
+          <option value="equipped_bp">Equipped bench press only</option>
+        </select>
+      </label>
+      <label>Sex / category
+        <select id="sc-sex">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </label>
+      <label>Bodyweight (<span class="u"></span>)
+        <input type="number" id="sc-bw" step="0.1" min="20" value="80">
+      </label>
+      <h3>Lifts (optional &mdash; total is summed)</h3>
+      <label>Squat (<span class="u"></span>)
+        <input type="number" id="sc-squat" step="0.5" min="0" value="200">
+      </label>
+      <label>Bench press (<span class="u"></span>)
+        <input type="number" id="sc-bench" step="0.5" min="0" value="140">
+      </label>
+      <label>Deadlift (<span class="u"></span>)
+        <input type="number" id="sc-dead" step="0.5" min="0" value="240">
+      </label>
+      <label>Total (<span class="u"></span>) &mdash; auto-calculated, editable
+        <input type="number" id="sc-total" step="0.5" min="0" value="580">
+      </label>
+      <div class="row no-print">
+        <button id="sc-copy">Copy result</button>
+        <button id="sc-share-card">Share card</button>
+        <button id="sc-print">Print</button>
+      </div>
+      <p id="sc-error" class="error" role="alert"></p>
+    </div>
+    <div class="card">
+      <div class="big" id="sc-result">&mdash;</div>
+      <p id="sc-summary" class="muted"></p>
+      <div id="sc-breakdown" class="breakdown"></div>
+      <details>
+        <summary>Reverse solver &mdash; what total hits a target score?</summary>
+        <div class="row tight" style="align-items:end;margin-top:.4rem;">
+          <label style="flex:1;margin:0;">Target score
+            <input type="number" id="sc-rev-target" step="1" min="1" value="400">
+          </label>
+          <button id="sc-rev-go">Solve</button>
+        </div>
+        <p id="sc-rev-result" class="muted"></p>
+      </details>
+      <details>
+        <summary>Coefficient source</summary>
+        <p class="muted">
+          Wilks uses the 2020 revised (Wilks2) polynomial with a 600 multiplier; Wilks and DOTS clamp bodyweight to their official ranges. IPF GL supports classic/equipped powerlifting and bench-only events. DOTS uses the published DOTS coefficients.
+          IPF GL uses the published Goodlift coefficients (GL = total &times; 100 / (A &minus; B&middot;e<sup>&minus;C&middot;bw</sup>)).
+          Bodyweights are converted to kilograms. Federations periodically update or add rulesets
+          (separate raw/equipped tables, weight-class adjustments). Verify against current
+          federation documentation before using a score for qualification or records.
+        </p>
+      </details>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=score">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Wilks / DOTS / IPF GL Calculator</h2>
+    <ol>
+      <li>Enter your total, or fill in your best squat, bench and deadlift and let the calculator sum them.</li>
+      <li>Enter your bodyweight in kg or lb, and select male or female coefficients.</li>
+      <li>Press Solve and read the Wilks, DOTS and IPF GL scores side by side.</li>
+      <li>Use the system your meet sheet or leaderboard specifies - and only compare scores within the same system.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>This calculator implements all three from one input. Enter a total - or the individual lifts, which it sums - plus a bodyweight, and read the three scores side by side, so you never have to guess which score carries over when you switch federations, enter a different meet, or join a gym challenge ranked by a system you have not used before. Outside a system's valid bodyweight range it says so instead of producing a meaningless number.</p>
+
+    <h2>Worked example</h2>
+    <p>Enter your latest meet result once - say a 600 kg total at 83 kg bodyweight - and the calculator returns all three scores at the same time. That single screen answers the three questions that actually come up: does the total meet a qualifying standard (IPF GL), where does it sit on a gym leaderboard ranked by DOTS, and how does it compare against old training partners still scoring by Wilks. Track each system against itself over time, never against the other systems.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>Which scoring system should I use?</summary><p>Use whichever your meet sheet or leaderboard specifies: IPF GL for IPF-affiliated events, DOTS for most other federations and unsanctioned meets, the Wilks 2020 revision where a gym or older system still uses it. Never mix systems in one ranking.</p></details>
+      <details><summary>Why do the three scores not match?</summary><p>They are different scales built on different coefficient curves, not better or worse versions of the same number. Compare a lifter only against scores from the same system; the implied ranking is usually similar, the absolute values never are.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/strength-standards-calculator">Strength Standards Calculator</a><span>Compare squat, bench, deadlift, press and row against published strength standards for your bodyweight and sex, in kg or lb. Free.</span></li>
+      <li><a href="/tools/strength-percentile">Strength Percentile</a><span>See which percentile of lifters your squat, bench, deadlift and total land in for your bodyweight, age and sex. Kg and lb, free and instant.</span></li>
+      <li><a href="/tools/bodyweight-ratio-calculator">Bodyweight Strength Ratio Calculator</a><span>Compute strength-to-bodyweight ratios for every lift - plus your own custom lifts - in one comparison table, with context for each. Free, kg and lb.</span></li>
+      <li><a href="/tools/competition-attempts">Competition Attempt Planner</a><span>Turn training data into three smart competition attempts per lift: safe openers, high-percentage seconds and record thirds. Free.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

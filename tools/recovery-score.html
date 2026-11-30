@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fatigue and Recovery Score - When to Deload</title>
+<meta name="description" content="Score fatigue across sleep, soreness, stress, motivation and your last session's effort, and see when a deload actually pays for itself. Free, no account.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/recovery-score">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/recovery-score">
+<meta property="og:title" content="Fatigue and Recovery Score - When to Deload">
+<meta property="og:description" content="Score fatigue across sleep, soreness, stress, motivation and your last session's effort, and see when a deload actually pays for itself. Free, no account.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fatigue and Recovery Score - When to Deload">
+<meta name="twitter:description" content="Score fatigue across sleep, soreness, stress, motivation and your last session's effort, and see when a deload actually pays for itself. Free, no account.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fatigue & Recovery Score","url":"https://onerepmaxcalculator.me/tools/recovery-score","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Score fatigue across sleep, soreness, stress, motivation and your last session's effort, and see when a deload actually pays for itself. Free, no account.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Fatigue & Recovery Score","item":"https://onerepmaxcalculator.me/tools/recovery-score"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When should I actually take a deload?","acceptedAnswer":{"@type":"Answer","text":"When the trend says so, not the calendar alone: a score sliding across two or three readings, or a low score coinciding with a planned heavy week, is the signal. Scheduled every-fourth-week deloads are fine too - the score just tells you whether the schedule matches your reality."}},{"@type":"Question","name":"Is a recovery score medical advice?","acceptedAnswer":{"@type":"Answer","text":"No - it is a training-management tool built on standard wellness markers. Persistent exhaustion, pain that does not clear, or genuine sleep problems are health questions for a doctor, not numbers to train through."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="fatigue">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Fatigue & Recovery Score
+  </div>
+
+  <h1>Fatigue & Recovery Score</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">Fatigue is cumulative and quiet. No single session announces it; instead sleep quality drifts, soreness stops clearing, bar speed fades, and motivation goes flat - and lifters usually notice only when a weight they own suddenly does not move. A recovery score exists to catch that drift early, while it is still a scheduling problem instead of an injury.</p>
+
+    <section class="tab-panel tool-panel" id="panel-fatigue" role="tabpanel" aria-label="Fatigue & Recovery Score">
+<div class="grid">
+    <div class="card">
+      <label>Sleep last night (hours)<input type="number" id="ft-sleep" min="0" max="14" step="0.5" value="7" data-min="0" data-max="14"></label>
+      <label>Soreness (1 = very sore, 5 = fresh) <output id="ft-sore-o">3</output><input type="range" id="ft-sore" min="1" max="5" value="3"></label>
+      <label>Stress (1 = high, 5 = relaxed) <output id="ft-stress-o">3</output><input type="range" id="ft-stress" min="1" max="5" value="3"></label>
+      <label>Motivation (1 = none, 5 = high) <output id="ft-mot-o">4</output><input type="range" id="ft-mot" min="1" max="5" value="4"></label>
+      <label>RPE of last session<input type="number" id="ft-rpe" min="5" max="10" step="0.5" value="8" data-min="5" data-max="10"></label>
+      <p class="muted" style="font-size:.85rem;">Workload is read from your Training Log (last 7 days vs. the 4-week average).</p>
+    </div>
+    <div class="card">
+      <div class="big" id="ft-score">&mdash;</div>
+      <p id="ft-verdict"></p>
+      <div class="meter" aria-hidden="true"><i id="ft-meter" style="width:50%"></i></div>
+      <div id="ft-detail" class="breakdown" style="margin-top:.8rem;"></div>
+      <p class="muted" style="font-size:.8rem;">A guide only, not medical advice.</p>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=fatigue">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Fatigue & Recovery Score</h2>
+    <ol>
+      <li>Enter last night's hours of sleep.</li>
+      <li>Set the soreness, stress and motivation sliders from how the last few days have actually felt.</li>
+      <li>Enter the RPE of your last hard session - the effort your body is currently recovering from.</li>
+      <li>Read the score and recommendation, and log it: the trend across weeks is what makes the deload decision obvious.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>This calculator scores recovery from five inputs you can honestly answer in a minute: hours of sleep, soreness, stress and motivation on simple scales, plus the RPE of your last hard session. The output is a score with a plain-language recommendation - train normally, dial back, or take the deload now.</p>
+    <p>The value shows up over weeks: score yourself two or three times a week and the trend tells you when a planned deload is due before your joints vote first. It is training guidance, not medical advice - persistent exhaustion, pain or sleep disruption belongs with a doctor, not a calculator.</p>
+
+    <h2>Worked example</h2>
+    <p>Five hours of sleep, soreness 7, stress 6, motivation 4 and a last session at RPE 9 is the classic over-reaching profile - the score comes back low with a recommendation to take the deload now. Taken two days earlier, the same inputs would have read mid-range; catching the slide between those two readings is the entire point.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>When should I actually take a deload?</summary><p>When the trend says so, not the calendar alone: a score sliding across two or three readings, or a low score coinciding with a planned heavy week, is the signal. Scheduled every-fourth-week deloads are fine too - the score just tells you whether the schedule matches your reality.</p></details>
+      <details><summary>Is a recovery score medical advice?</summary><p>No - it is a training-management tool built on standard wellness markers. Persistent exhaustion, pain that does not clear, or genuine sleep problems are health questions for a doctor, not numbers to train through.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/readiness-calculator">Readiness-Adjusted 1RM</a><span>Enter the set you planned and how you actually feel - sleep, stress, soreness - and get today's working loads adjusted to match. Kg and lb, free.</span></li>
+      <li><a href="/tools/1rm-calculator">One Rep Max Calculator</a><span>Estimate your one rep max from any weight and reps set with 7 validated formulas. Kg and lb, percentage table included. Free, instant, no sign-up.</span></li>
+      <li><a href="/tools/percentage-calculator">Percentage Calculator</a><span>Turn your 1RM into a full percentage load chart - standard steps or your own like 72.5 and 87.5 percent, rounded to your plates. Kg and lb, free.</span></li>
+      <li><a href="/tools/goal-tracker">Goal Tracker</a><span>Set a target for squat, bench, deadlift or total, and the tracker lays out the milestone PRs and session loads on the way there. Free.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

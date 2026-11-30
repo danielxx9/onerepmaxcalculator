@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Day Mode - Your Whole Competition, Organized</title>
+<meta name="description" content="A meet-day dashboard built around your goal total: attempt timer, rest windows and one-tap result sharing for all three lifts. Free.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/meet-day-mode">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/meet-day-mode">
+<meta property="og:title" content="Meet Day Mode - Your Whole Competition, Organized">
+<meta property="og:description" content="A meet-day dashboard built around your goal total: attempt timer, rest windows and one-tap result sharing for all three lifts. Free.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meet Day Mode - Your Whole Competition, Organized">
+<meta name="twitter:description" content="A meet-day dashboard built around your goal total: attempt timer, rest windows and one-tap result sharing for all three lifts. Free.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Meet Day Mode","url":"https://onerepmaxcalculator.me/tools/meet-day-mode","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"A meet-day dashboard built around your goal total: attempt timer, rest windows and one-tap result sharing for all three lifts. Free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Meet Day Mode","item":"https://onerepmaxcalculator.me/tools/meet-day-mode"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this replace the marshal's clock?","acceptedAnswer":{"@type":"Answer","text":"No - the marshals' clock is the only one that counts. This is your personal pacing layer: it keeps your between-attempt behaviour consistent with the time you actually get, so nothing about your day depends on guesswork."}},{"@type":"Question","name":"Where is the warm-up pacing?","acceptedAnswer":{"@type":"Answer","text":"Warm-up timing lives in the rest timer and the warm-up calculator - this screen is for the platform hours themselves. Run the warm-up tools before the flight is called, then switch to Meet Day Mode and stop thinking about clocks."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="meet">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Meet Day Mode
+  </div>
+
+  <h1>Meet Day Mode</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">Meet day runs on two clocks at once - the flight clock you do not control and the recovery clock you do - and lifters juggle both with a phone stopwatch and a paper sheet. Meet Day Mode puts the day in one screen: your goal total at the top, an attempt timer for the platform, a rest window for between attempts, and a result you can share the moment the day is done.</p>
+
+    <section class="tab-panel tool-panel" id="panel-meet" role="tabpanel" aria-label="Meet Day Mode">
+<div class="grid">
+    <div class="card">
+      <label>Goal total (<span class="u"></span>)<input type="number" id="mt-goal" step="0.5" min="0" value="600"></label>
+      <div id="mt-lifts"></div>
+      <p class="muted" style="font-size:.8rem;">Tap an attempt to cycle through: not taken, good lift, no lift.</p>
+      <div class="row no-print"><button id="mt-reset">Reset meet</button><button id="mt-share">Share result</button></div>
+    </div>
+    <div class="card">
+      <p class="muted" style="text-align:center;margin:0;">Current total</p>
+      <div class="meet-big" id="mt-total">0</div>
+      <p id="mt-goal-status" class="muted" style="text-align:center;"></p>
+      <div class="meter"><i id="mt-meter" style="width:0%"></i></div>
+      <h3>Attempt timer</h3>
+      <div class="meet-big" id="mt-timer">1:00</div>
+      <div class="meet-grid no-print">
+        <button id="mt-t60">1:00 attempt</button>
+        <button id="mt-t180">3:00 rest</button>
+        <button id="mt-tstop">Stop</button>
+      </div>
+      <p class="muted" style="font-size:.8rem;">You must submit your next attempt within 1 minute of finishing a lift in most federations.</p>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=meet">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Meet Day Mode</h2>
+    <ol>
+      <li>Before the meet: enter your goal total so the day has its headline number on screen.</li>
+      <li>On the platform: start the 1:00 attempt timer when you are called - it paces the time you actually have.</li>
+      <li>Between attempts: run the 3:00 rest window, then reset and re-arm for the next attempt - one tap each time.</li>
+      <li>After the day: share the result card with your totals, or reset everything for the next meet.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>Enter your goal total before you leave for the venue and the day becomes a checklist instead of a scramble. The attempt timer paces the minute you actually get on stage; the three-minute rest window paces the gap between attempts so you neither rush a heavy single nor go cold waiting; reset and re-arm takes one tap between flights and lifts.</p>
+    <p>It is a pacing aid, not an officiating tool - the marshals' clock is the law, and your timer's job is to make your own behaviour match it. By the time the deadlifts are pulled, the day's numbers are already in the share card, ready for the post-meet write-up.</p>
+
+    <h2>Worked example</h2>
+    <p>A 600 kg goal day runs like this: squat flight called, 1:00 timer on each of three attempts; 3:00 rest windows between them while the handler changes plates; reset and repeat through bench and deadlift. No stopwatch juggling, no 'how long was that rest?' guesswork - just the two clocks the day actually runs on.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>Does this replace the marshal's clock?</summary><p>No - the marshals' clock is the only one that counts. This is your personal pacing layer: it keeps your between-attempt behaviour consistent with the time you actually get, so nothing about your day depends on guesswork.</p></details>
+      <details><summary>Where is the warm-up pacing?</summary><p>Warm-up timing lives in the rest timer and the warm-up calculator - this screen is for the platform hours themselves. Run the warm-up tools before the flight is called, then switch to Meet Day Mode and stop thinking about clocks.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/competition-attempts">Competition Attempt Planner</a><span>Turn training data into three smart competition attempts per lift: safe openers, high-percentage seconds and record thirds. Free.</span></li>
+      <li><a href="/tools/meet-attempt-planner">Meet Attempt Planner</a><span>Plan meet attempts from your current form: enter a recent set with RPE, weeks to the meet and your style - safe, normal or aggressive. Free.</span></li>
+      <li><a href="/tools/rest-timer">Rest Timer & Warm-Up</a><span>Rest timer with strength-appropriate windows: 3-5 min for heavy sets, quick presets, warm-up pacing and a sound cue. Free, no app needed.</span></li>
+      <li><a href="/tools/wilks-dots-calculator">Wilks / DOTS / IPF GL Calculator</a><span>Score any total with Wilks (2020 revision), DOTS and IPF GL points side by side, so you always use the system your meet or leaderboard requires. Free.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

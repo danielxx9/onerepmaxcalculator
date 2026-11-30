@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifter Archetype Calculator - Find Your Imbalances</title>
+<meta name="description" content="Compare five lifts - squat, bench, deadlift, overhead press and row - against balanced ratios to see your archetype and where the gaps are. Free.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/lifter-archetype-calculator">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/lifter-archetype-calculator">
+<meta property="og:title" content="Lifter Archetype Calculator - Find Your Imbalances">
+<meta property="og:description" content="Compare five lifts - squat, bench, deadlift, overhead press and row - against balanced ratios to see your archetype and where the gaps are. Free.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lifter Archetype Calculator - Find Your Imbalances">
+<meta name="twitter:description" content="Compare five lifts - squat, bench, deadlift, overhead press and row - against balanced ratios to see your archetype and where the gaps are. Free.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Lifter Archetype & Imbalance Detector","url":"https://onerepmaxcalculator.me/tools/lifter-archetype-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Compare five lifts - squat, bench, deadlift, overhead press and row - against balanced ratios to see your archetype and where the gaps are. Free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Lifter Archetype & Imbalance Detector","item":"https://onerepmaxcalculator.me/tools/lifter-archetype-calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are 'balanced' ratios universal?","acceptedAnswer":{"@type":"Answer","text":"No - lever lengths, sport history and specialisation all shift what balanced means for you. The value is in the trend: a ratio drifting further from balance over blocks deserves programming attention; one that has been stable for years is likely just your build."}},{"@type":"Question","name":"Should I fix an imbalance or lean into my archetype?","acceptedAnswer":{"@type":"Answer","text":"Do both, in that order: bring genuinely lagging patterns (usually pressing or pulling volume) to a defensible level, then specialise deliberately. Chasing perfect symmetry forever costs training time that your strengths could be compounding with."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="imbalance">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Lifter Archetype & Imbalance Detector
+  </div>
+
+  <h1>Lifter Archetype & Imbalance Detector</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">Three lifts tell you what your total looks like; five lifts tell you what your body is doing. Adding the overhead press and the row to the usual squat-bench-deadlift picture exposes the upper-body balance that powerlifting totals never ask about: pressing versus pulling, vertical versus horizontal, front versus back.</p>
+
+    <section class="tab-panel tool-panel" id="panel-imbalance" role="tabpanel" aria-label="Lifter Archetype & Imbalance Detector">
+<div class="grid">
+    <div class="card">
+      <p class="muted">Enter your current 1RMs. Every field is optional, but at least two are
+        needed for a comparison.</p>
+      <label>Squat (<span class="u"></span>)
+        <input type="number" id="im-squat" step="0.5" min="0" value="160">
+      </label>
+      <label>Bench press (<span class="u"></span>)
+        <input type="number" id="im-bench" step="0.5" min="0" value="120">
+      </label>
+      <label>Deadlift (<span class="u"></span>)
+        <input type="number" id="im-dead" step="0.5" min="0" value="200">
+      </label>
+      <label>Overhead press (<span class="u"></span>)
+        <input type="number" id="im-press" step="0.5" min="0" value="70">
+      </label>
+      <label>Barbell row (<span class="u"></span>)
+        <input type="number" id="im-row" step="0.5" min="0" value="90">
+      </label>
+      <div class="row no-print">
+        <button id="im-use-prs">Fill from tracker PRs</button>
+        <button id="im-share-card">Share card</button>
+      </div>
+      <p id="im-error" class="error" role="alert"></p>
+    </div>
+    <div class="card">
+      <div class="archetype">
+        <div class="muted">Your lifter archetype</div>
+        <div class="archetype-name" id="im-archetype">&mdash;</div>
+        <div class="archetype-tag" id="im-tag"></div>
+      </div>
+      <h3>Ratio analysis</h3>
+      <div id="im-meters"></div>
+      <h3>Notes</h3>
+      <p class="muted" id="im-notes">
+        Ratio analysis is a heuristic. Limb lengths, technique, training focus, and injury
+        history all shift what's "normal" for a given lifter. Treat it as a conversation
+        starter, not a diagnosis.
+      </p>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=imbalance">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Lifter Archetype & Imbalance Detector</h2>
+    <ol>
+      <li>Enter your bests for squat, bench, deadlift, overhead press and row - or click 'Fill from tracker PRs'.</li>
+      <li>Read the ratio analysis: how each lift compares to the others and where the profile deviates from balance.</li>
+      <li>Note your archetype and the flagged imbalances - they are the accessory priorities for the next block.</li>
+      <li>Re-run it each block; imbalances that resist honest work deserve an approach change, not just more volume.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>This lifter archetype calculator takes all five lifts, computes the ratios between them, and classifies the pattern - the 'archetype' - while flagging the imbalances worth programming against. Typical findings are a press that lags a strong bench, a row that lags both, or a deadlift so far ahead of the squat that the whole profile is posterior-chain-driven. Fill from tracker PRs if you log here, and the analysis updates as you do.</p>
+    <p>The notes section translates the ratios into plain training language: which accessory slots earn the next block's volume, and which strengths are fine to maintain rather than grow.</p>
+
+    <h2>Worked example</h2>
+    <p>With 160/120/200/70/90 as the five lifts: the overhead press sits at 0.58 of the bench and the row at 0.75 of it - a classic pressing-ahead-of-everything upper body - while the deadlift runs 1.25 times the squat, a posterior-dominant lower half. The archetype is 'posterior puller with under-trained vertical press', and the next block's accessory slots write themselves: overhead press and row volume, maintained deadlift, squat emphasis.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>Are 'balanced' ratios universal?</summary><p>No - lever lengths, sport history and specialisation all shift what balanced means for you. The value is in the trend: a ratio drifting further from balance over blocks deserves programming attention; one that has been stable for years is likely just your build.</p></details>
+      <details><summary>Should I fix an imbalance or lean into my archetype?</summary><p>Do both, in that order: bring genuinely lagging patterns (usually pressing or pulling volume) to a defensible level, then specialise deliberately. Chasing perfect symmetry forever costs training time that your strengths could be compounding with.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/weak-point-finder">Weak-Point Finder</a><span>Compare your squat, bench and deadlift ratios against balanced strength profiles and find which lift - and which phase - is holding your total back. Free.</span></li>
+      <li><a href="/tools/bodyweight-ratio-calculator">Bodyweight Strength Ratio Calculator</a><span>Compute strength-to-bodyweight ratios for every lift - plus your own custom lifts - in one comparison table, with context for each. Free, kg and lb.</span></li>
+      <li><a href="/tools/strength-standards-calculator">Strength Standards Calculator</a><span>Compare squat, bench, deadlift, press and row against published strength standards for your bodyweight and sex, in kg or lb. Free.</span></li>
+      <li><a href="/tools/program-builder">Program Builder</a><span>Build a custom block set by set - 5/3/1, percentage volume-to-peak, or RPE-based - with every load computed for your maxes. Free.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strength Standards Calculator - Compare Your Lifts</title>
+<meta name="description" content="Compare squat, bench, deadlift, press and row against published strength standards for your bodyweight and sex, in kg or lb. Free.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/strength-standards-calculator">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/strength-standards-calculator">
+<meta property="og:title" content="Strength Standards Calculator - Compare Your Lifts">
+<meta property="og:description" content="Compare squat, bench, deadlift, press and row against published strength standards for your bodyweight and sex, in kg or lb. Free.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Strength Standards Calculator - Compare Your Lifts">
+<meta name="twitter:description" content="Compare squat, bench, deadlift, press and row against published strength standards for your bodyweight and sex, in kg or lb. Free.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Strength Standards Calculator","url":"https://onerepmaxcalculator.me/tools/strength-standards-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Compare squat, bench, deadlift, press and row against published strength standards for your bodyweight and sex, in kg or lb. Free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Strength Standards Calculator","item":"https://onerepmaxcalculator.me/tools/strength-standards-calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are strength standards the same everywhere?","acceptedAnswer":{"@type":"Answer","text":"No - every table uses its own dataset and band definitions, which is why the same lift can read 'intermediate' on one site and 'novice' on another. This calculator ships a commonly used default and lets you paste your own dataset so you can score against the standard you actually care about."}},{"@type":"Question","name":"Which lift should I improve first?","acceptedAnswer":{"@type":"Answer","text":"Score all your lifts and look at which one sits in the lowest band relative to the others. Bringing up the weakest link usually moves your total faster than polishing your best lift."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="standards">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Strength Standards Calculator
+  </div>
+
+  <h1>Strength Standards Calculator</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">Strength standards turn a raw lift number into context: is 100 kg a good bench press? On its own the question is unanswerable - for a 60 kg lifter it is elite territory, for a 130 kg lifter it is a warm-up. Standards tables answer it by listing bodyweight-relative bands from beginner to elite, per lift and per sex, so you can see where you stand and what the next band requires.</p>
+
+    <section class="tab-panel tool-panel" id="panel-standards" role="tabpanel" aria-label="Strength Standards Calculator">
+<div class="grid">
+    <div class="card">
+      <label>Exercise
+        <select id="st-exercise">
+          <option value="bench">Bench Press</option>
+          <option value="squat">Squat</option>
+          <option value="deadlift">Deadlift</option>
+          <option value="press">Overhead Press</option>
+          <option value="row">Barbell Row</option>
+        </select>
+      </label>
+      <label>Sex
+        <select id="st-sex">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </label>
+      <label>Bodyweight (<span class="u"></span>)
+        <input type="number" id="st-bw" step="0.1" min="20" value="80">
+      </label>
+      <label>Weight lifted (<span class="u"></span>)
+        <input type="number" id="st-lift" step="0.5" min="0.01" value="100">
+      </label>
+      <div class="row no-print">
+        <button data-copy-table="#st-table-wrap">Copy table</button>
+        <button data-csv-table="#st-table-wrap" data-filename="strength-standards.csv">Export CSV</button>
+        <button id="st-share-card">Share card</button>
+        <button id="st-print">Print</button>
+      </div>
+      <p id="st-error" class="error" role="alert"></p>
+    </div>
+    <div class="card">
+      <div class="big" id="st-result">&mdash;</div>
+      <p id="st-summary" class="muted"></p>
+      <div class="table-scroll" id="st-table-wrap"></div>
+      <details open>
+        <summary>Source &amp; methodology</summary>
+        <p class="muted" id="st-source"></p>
+        <label>Benchmark ratios (JSON) &mdash; editable, saved locally
+          <textarea id="st-dataset" rows="8" spellcheck="false"></textarea>
+        </label>
+        <div class="row no-print">
+          <button id="st-save-data">Save dataset</button>
+          <button id="st-reset-data">Restore defaults</button>
+        </div>
+        <p id="st-data-msg" class="error"></p>
+      </details>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=standards">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Strength Standards Calculator</h2>
+    <ol>
+      <li>Enter your bodyweight and the weight of your best lift.</li>
+      <li>Pick the exercise and sex so the correct standards table is applied.</li>
+      <li>Read the band your lift falls into and the gap to the next one up.</li>
+      <li>Optional: paste a custom standards dataset (for example your federation's qualifying totals), save it, and score against that instead.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>This calculator scores a single lift against the standards for your bodyweight and sex, across five lifts: bench press, squat, deadlift, overhead press and barbell row. The default dataset covers the commonly cited published bands - and because federations and coaches disagree, you can paste your own dataset into the editor, save it, and score against your federation's or your coach's numbers instead. Results can be copied, exported, printed or shared as a card.</p>
+    <p>The honest way to use standards is directionally: they tell you which lift is furthest behind and what the next band is worth, not whether you are 'good'.</p>
+
+    <h2>Worked example</h2>
+    <p>A 100 kg bench press at 80 kg bodyweight is 1.25 times bodyweight - on most published tables that sits around the intermediate mark for a man, with the advanced band a good block of focused bench work away. The useful output is not the label but the gap: the table shows exactly what load the next band starts at, which is a concrete block goal.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>Are strength standards the same everywhere?</summary><p>No - every table uses its own dataset and band definitions, which is why the same lift can read 'intermediate' on one site and 'novice' on another. This calculator ships a commonly used default and lets you paste your own dataset so you can score against the standard you actually care about.</p></details>
+      <details><summary>Which lift should I improve first?</summary><p>Score all your lifts and look at which one sits in the lowest band relative to the others. Bringing up the weakest link usually moves your total faster than polishing your best lift.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/wilks-dots-calculator">Wilks / DOTS / IPF GL Calculator</a><span>Score any total with Wilks (2020 revision), DOTS and IPF GL points side by side, so you always use the system your meet or leaderboard requires. Free.</span></li>
+      <li><a href="/tools/strength-percentile">Strength Percentile</a><span>See which percentile of lifters your squat, bench, deadlift and total land in for your bodyweight, age and sex. Kg and lb, free and instant.</span></li>
+      <li><a href="/tools/bodyweight-ratio-calculator">Bodyweight Strength Ratio Calculator</a><span>Compute strength-to-bodyweight ratios for every lift - plus your own custom lifts - in one comparison table, with context for each. Free, kg and lb.</span></li>
+      <li><a href="/tools/1rm-calculator">One Rep Max Calculator</a><span>Estimate your one rep max from any weight and reps set with 7 validated formulas. Kg and lb, percentage table included. Free, instant, no sign-up.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

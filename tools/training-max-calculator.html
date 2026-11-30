@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Max Calculator - Set a Sustainable TM</title>
+<meta name="description" content="Compute a sustainable training max from your true 1RM, with loading at TM percentages and clear guidance on when to reset it. Kg and lb, free.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/training-max-calculator">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/training-max-calculator">
+<meta property="og:title" content="Training Max Calculator - Set a Sustainable TM">
+<meta property="og:description" content="Compute a sustainable training max from your true 1RM, with loading at TM percentages and clear guidance on when to reset it. Kg and lb, free.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Training Max Calculator - Set a Sustainable TM">
+<meta name="twitter:description" content="Compute a sustainable training max from your true 1RM, with loading at TM percentages and clear guidance on when to reset it. Kg and lb, free.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Training Max Calculator","url":"https://onerepmaxcalculator.me/tools/training-max-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Compute a sustainable training max from your true 1RM, with loading at TM percentages and clear guidance on when to reset it. Kg and lb, free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Training Max Calculator","item":"https://onerepmaxcalculator.me/tools/training-max-calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why 90 percent and not 95?","acceptedAnswer":{"@type":"Answer","text":"The 10 percent buffer absorbs bad days, imperfect sleep and life stress, so prescribed weights stay makeable without grinding. You still progress - by raising the TM when rep targets are smashed, not by retesting maxes."}},{"@type":"Question","name":"When do I raise my training max?","acceptedAnswer":{"@type":"Answer","text":"When you beat the top rep target of your last block comfortably, raise the TM by the smallest practical increment (2.5-5 kg) and let the percentages follow. Never raise it mid-block."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="tm">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Training Max Calculator
+  </div>
+
+  <h1>Training Max Calculator</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">A training max (TM) is a deliberately reduced working max - typically 90 percent of your true 1RM - that every daily percentage in a program is based on. Programs built on a TM, most famously 5/3/1-style monthly progressions, never prescribe against your absolute best day, so every weight on the sheet stays makeable when sleep was short, stress was high, or the bar speed just is not there.</p>
+
+    <section class="tab-panel tool-panel" id="panel-tm" role="tabpanel" aria-label="Training Max Calculator">
+<div class="grid">
+    <div class="card">
+      <label>One Rep Max source
+        <select id="tm-source">
+          <option value="tested">Tested 1RM</option>
+          <option value="estimated">Estimated 1RM</option>
+        </select>
+      </label>
+      <label>One Rep Max (<span class="u"></span>)
+        <input type="number" id="tm-1rm" step="0.5" min="0.01" value="100">
+      </label>
+      <label>Training max percentage (%)
+        <input type="number" id="tm-pct" step="0.5" min="10" max="100" value="90">
+      </label>
+      <label>Rounding increment
+        <select id="tm-round"></select>
+      </label>
+      <label>Working percentages (comma separated, &le;100)
+        <input type="text" id="tm-work" value="65, 70, 75, 80, 85, 90">
+      </label>
+      <div class="row no-print">
+        <button data-copy-table="#tm-table-wrap">Copy table</button>
+        <button data-csv-table="#tm-table-wrap" data-filename="training-max.csv">Export CSV</button>
+        <button id="tm-print">Print</button>
+      </div>
+      <p id="tm-error" class="error" role="alert"></p>
+    </div>
+    <div class="card">
+      <div class="big" id="tm-result">&mdash;</div>
+      <p id="tm-summary" class="muted"></p>
+      <div id="tm-diff" class="breakdown"></div>
+      <div class="table-scroll" id="tm-table-wrap"></div>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=tm">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Training Max Calculator</h2>
+    <ol>
+      <li>Enter your true 1RM for the lift - pick 'Tested 1RM' or 'Estimated 1RM' as the source.</li>
+      <li>Set the TM percentage; 90 is the conventional default.</li>
+      <li>Adjust the work-percentage list if your program uses different steps - the default runs 65 through 90 percent.</li>
+      <li>Read the TM and every work load rounded to your plates, then raise the TM only between blocks, when you beat your top rep targets comfortably.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>The buffer does three jobs. It keeps the heaviest scheduled sets from becoming true max attempts, which protects recovery and technique. It gives progression a clean mechanism: you raise the TM in small steps when rep targets are beaten, instead of re-testing maxes every few weeks. And it makes percentage prescriptions portable between lifts - the same 65/75/85 week structure works whether your squat TM is 140 kg or 200 kg.</p>
+    <p>This calculator converts a tested or estimated 1RM into a rounded TM, lets you tune the TM percentage itself, and shows the standard work-percentage rows that follow from it.</p>
+
+    <h2>Worked example</h2>
+    <p>A tested 180 kg squat gives a TM of 162 kg, rounded down to 160 kg. Standard week-one percentages of that TM land at about 105 kg (65 percent), 120 kg (75 percent) and 135 kg (85 percent) - real work, but never max-out numbers, even though your true max is 180 kg. That gap is the entire point: every session on the sheet is one you can complete.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>Why 90 percent and not 95?</summary><p>The 10 percent buffer absorbs bad days, imperfect sleep and life stress, so prescribed weights stay makeable without grinding. You still progress - by raising the TM when rep targets are smashed, not by retesting maxes.</p></details>
+      <details><summary>When do I raise my training max?</summary><p>When you beat the top rep target of your last block comfortably, raise the TM by the smallest practical increment (2.5-5 kg) and let the percentages follow. Never raise it mid-block.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/1rm-calculator">One Rep Max Calculator</a><span>Estimate your one rep max from any weight and reps set with 7 validated formulas. Kg and lb, percentage table included. Free, instant, no sign-up.</span></li>
+      <li><a href="/tools/percentage-calculator">Percentage Calculator</a><span>Turn your 1RM into a full percentage load chart - standard steps or your own like 72.5 and 87.5 percent, rounded to your plates. Kg and lb, free.</span></li>
+      <li><a href="/tools/program-generator">Program Generator</a><span>Generate a full training block from your maxes in four styles - Linear, 5/3/1, GZCLP, PHUL - with every load computed and exportable as CSV. Free.</span></li>
+      <li><a href="/tools/program-builder">Program Builder</a><span>Build a custom block set by set - 5/3/1, percentage volume-to-peak, or RPE-based - with every load computed for your maxes. Free.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

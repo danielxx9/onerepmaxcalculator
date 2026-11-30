@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warm-Up Calculator - Ramp to Your Work Weight in 5 Steps</title>
+<meta name="description" content="Generate a warm-up ramp from the empty bar to your work weight: percentage steps, rep counts, rest gaps and plate-aware rounding. Free and instant.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/warm-up-calculator">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/warm-up-calculator">
+<meta property="og:title" content="Warm-Up Calculator - Ramp to Your Work Weight in 5 Steps">
+<meta property="og:description" content="Generate a warm-up ramp from the empty bar to your work weight: percentage steps, rep counts, rest gaps and plate-aware rounding. Free and instant.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Warm-Up Calculator - Ramp to Your Work Weight in 5 Steps">
+<meta name="twitter:description" content="Generate a warm-up ramp from the empty bar to your work weight: percentage steps, rep counts, rest gaps and plate-aware rounding. Free and instant.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Warm-Up Calculator","url":"https://onerepmaxcalculator.me/tools/warm-up-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Generate a warm-up ramp from the empty bar to your work weight: percentage steps, rep counts, rest gaps and plate-aware rounding. Free and instant.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Warm-Up Calculator","item":"https://onerepmaxcalculator.me/tools/warm-up-calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I stretch between warm-up sets?","acceptedAnswer":{"@type":"Answer","text":"Dynamic preparation yes, long static stretching no - static holds immediately before heavy lifting slightly reduce force output. The ramp sets themselves are the best movement-specific warm-up."}},{"@type":"Question","name":"Does the ramp change for a 1RM attempt day?","acceptedAnswer":{"@type":"Answer","text":"Yes - pick the powerlifting style, extend the end percentage closer to your attempt weight, and stretch the rest before the attempt to 3-5 minutes. The competition attempt planner builds this pattern automatically for meet days."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="warmup">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Warm-Up Calculator
+  </div>
+
+  <h1>Warm-Up Calculator</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">A proper warm-up ramp does two jobs: it raises muscle and joint temperature, and it rehearses the exact movement pattern at progressively heavier loads so your first work set is not the first heavy rep of the day. Ramp too slowly and you burn volume and time before the work that counts; ramp too fast and your top set feels like a cold single.</p>
+
+    <section class="tab-panel tool-panel" id="panel-warmup" role="tabpanel" aria-label="Warm-Up Calculator">
+<div class="grid">
+    <div class="card">
+      <label>Base weight (<span class="u"></span>)
+        <input type="number" id="wu-base" step="0.5" min="0.01" value="100">
+      </label>
+      <label>Base is
+        <select id="wu-basetype">
+          <option value="working">Working weight</option>
+          <option value="1rm">1RM</option>
+        </select>
+      </label>
+      <label>Warm-up style
+        <select id="wu-style">
+          <option value="general">General &mdash; gradual jumps, more reps early</option>
+          <option value="pl">Powerlifting &mdash; fewer reps, heavier singles</option>
+        </select>
+      </label>
+      <label>Number of warm-up sets
+        <input type="number" id="wu-sets" step="1" min="1" max="12" value="5">
+      </label>
+      <label>Start % of working weight
+        <input type="number" id="wu-start" step="1" min="5" max="95" value="40">
+      </label>
+      <label>End % of working weight
+        <input type="number" id="wu-end" step="1" min="10" max="100" value="90">
+      </label>
+      <label>Rounding increment
+        <select id="wu-round"></select>
+      </label>
+      <label>Rest between sets (seconds)
+        <input type="number" id="wu-rest" step="15" min="0" max="900" value="90">
+      </label>
+      <label class="checkgrid">
+        <span><input type="checkbox" id="wu-plateaware" checked> Snap warm-ups to loadable weights</span>
+      </label>
+      <div class="row no-print">
+        <button data-copy-table="#wu-table-wrap">Copy plan</button>
+        <button data-csv-table="#wu-table-wrap" data-filename="warmup-plan.csv">Export CSV</button>
+        <button id="wu-print">Print plan</button>
+        <button id="wu-reset">Reset sets</button>
+      </div>
+      <p id="wu-error" class="error" role="alert"></p>
+    </div>
+    <div class="card">
+      <p id="wu-summary" class="muted"></p>
+      <div class="table-scroll" id="wu-table-wrap"></div>
+      <p class="muted">Weights and reps are editable &mdash; change any value to customise the plan.</p>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=warmup">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Warm-Up Calculator</h2>
+    <ol>
+      <li>Enter your base weight and choose whether it is your working weight or your 1RM.</li>
+      <li>Set the number of ramp sets (five is the default) and the start and end percentages (defaults 40 to 90).</li>
+      <li>Set your rest between ramp sets - 90 seconds is the default - and toggle plate-aware rounding so every step is loadable.</li>
+      <li>Pick a style: general (more reps early) or powerlifting (fewer reps, heavier singles).</li>
+      <li>Follow the plan: it lists each set's load and reps in order; copy, export or print it for gym use.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>This calculator builds the ramp as percentages between two anchors you control. By default it starts around 40 percent of your working weight and climbs to about 90 percent across five sets - big jumps early, fine jumps late - but you can set the number of sets, the start and end percentages, and the rest between them. Two styles change the flavour: a general ramp with more reps early, and a powerlifting ramp with fewer reps and heavier singles near the top.</p>
+    <p>Every load is rounded to your real plates when plate-aware rounding is on, so the plan you see is the plan you can actually load.</p>
+
+    <h2>Worked example</h2>
+    <p>For a 130 kg working squat with five ramp sets from 40 to 90 percent: 52.5 kg x 5, 67.5 kg x 4, 85 kg x 3, 100 kg x 2 and 117.5 kg x 1, resting about 90 seconds between sets. That ramp costs roughly 1,100 kg of volume - enough to warm you thoroughly without stealing recovery from the working sets.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>Should I stretch between warm-up sets?</summary><p>Dynamic preparation yes, long static stretching no - static holds immediately before heavy lifting slightly reduce force output. The ramp sets themselves are the best movement-specific warm-up.</p></details>
+      <details><summary>Does the ramp change for a 1RM attempt day?</summary><p>Yes - pick the powerlifting style, extend the end percentage closer to your attempt weight, and stretch the rest before the attempt to 3-5 minutes. The competition attempt planner builds this pattern automatically for meet days.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/plate-calculator">Plate Calculator</a><span>Work out exactly which plates to load per side for any target weight, including bar weight and kg/lb plate sets. Free, instant, no ads.</span></li>
+      <li><a href="/tools/rest-timer">Rest Timer & Warm-Up</a><span>Rest timer with strength-appropriate windows: 3-5 min for heavy sets, quick presets, warm-up pacing and a sound cue. Free, no app needed.</span></li>
+      <li><a href="/tools/competition-attempts">Competition Attempt Planner</a><span>Turn training data into three smart competition attempts per lift: safe openers, high-percentage seconds and record thirds. Free.</span></li>
+      <li><a href="/tools/percentage-calculator">Percentage Calculator</a><span>Turn your 1RM into a full percentage load chart - standard steps or your own like 72.5 and 87.5 percent, rounded to your plates. Kg and lb, free.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

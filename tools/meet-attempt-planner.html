@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Attempt Planner - Plan Every Attempt in Advance</title>
+<meta name="description" content="Plan meet attempts from your current form: enter a recent set with RPE, weeks to the meet and your style - safe, normal or aggressive. Free.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/meet-attempt-planner">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/meet-attempt-planner">
+<meta property="og:title" content="Meet Attempt Planner - Plan Every Attempt in Advance">
+<meta property="og:description" content="Plan meet attempts from your current form: enter a recent set with RPE, weeks to the meet and your style - safe, normal or aggressive. Free.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meet Attempt Planner - Plan Every Attempt in Advance">
+<meta name="twitter:description" content="Plan meet attempts from your current form: enter a recent set with RPE, weeks to the meet and your style - safe, normal or aggressive. Free.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Meet Attempt Planner","url":"https://onerepmaxcalculator.me/tools/meet-attempt-planner","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Plan meet attempts from your current form: enter a recent set with RPE, weeks to the meet and your style - safe, normal or aggressive. Free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Meet Attempt Planner","item":"https://onerepmaxcalculator.me/tools/meet-attempt-planner"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What actually changes between Safe, Normal and Aggressive?","acceptedAnswer":{"@type":"Answer","text":"Mostly the third attempt and the size of the jumps: Safe keeps every attempt inside a range you could hit on a bad day, Normal follows the classic 90-plus ladder, Aggressive pushes the second up and gives the third genuine PR range. The opener barely moves between styles - that is the one number strategy should never gamble on."}},{"@type":"Question","name":"What if I hit a PR between planning and the meet?","acceptedAnswer":{"@type":"Answer","text":"Re-run the planner with the new set - that is exactly what the recent-set input is for. A PR two weeks out moves the estimate; a PR eight weeks out mostly confirms the trend was right."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="planner">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Meet Attempt Planner
+  </div>
+
+  <h1>Meet Attempt Planner</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">Where the attempt planner works from a target total, the meet attempt planner works from your current form: a recent hard set, honestly rated, plus the calendar. Enter a weight, reps and RPE - say 150 kg for 2 at RPE 9 - and the tool estimates where your max actually stands today, then projects it to meet day and builds the attempt ladder from there.</p>
+
+    <section class="tab-panel tool-panel" id="panel-planner" role="tabpanel" aria-label="Meet Attempt Planner">
+<div class="grid">
+    <div class="card">
+      <label>Lift<select id="ap-lift"><option>Squat</option><option>Bench</option><option>Deadlift</option></select></label>
+      <label>Best recent training set &mdash; weight (<span class="u"></span>)<input type="number" id="ap-weight" min="1" step="0.5" value="150" data-min="1" data-max="600"></label>
+      <label>Reps<input type="number" id="ap-reps" min="1" max="10" step="1" value="2" data-min="1" data-max="10"></label>
+      <label>RPE of that set<input type="number" id="ap-rpe" min="6" max="10" step="0.5" value="9" data-min="6" data-max="10"></label>
+      <label>Strategy<select id="ap-style"><option value="safe">Safe (go 9/9)</option><option value="normal" selected>Normal</option><option value="aggressive">Aggressive (chase a PR)</option></select></label>
+      <label>Attempt rounding (<span class="u"></span>)<input type="number" id="ap-round" min="0.5" step="0.5" value="2.5" data-min="0.5" data-max="10"></label>
+      <h3>Warm-up timing</h3>
+      <label>Lifters ahead of you in your flight<input type="number" id="ap-ahead" min="0" max="20" step="1" value="8" data-min="0" data-max="20"></label>
+      <label>Flights before yours<input type="number" id="ap-flights" min="0" max="5" step="1" value="0" data-min="0" data-max="5"></label>
+    </div>
+    <div class="card">
+      <div id="ap-out"></div>
+      <div id="ap-warm" class="table-scroll"></div>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=planner">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Meet Attempt Planner</h2>
+    <ol>
+      <li>Enter a recent hard set for the lift: weight, reps and an honest RPE.</li>
+      <li>Set how many weeks remain until the meet - the estimate is projected forward conservatively.</li>
+      <li>Pick a style: Safe (bank the total), Normal (the classic ladder) or Aggressive (chase a PR on the third).</li>
+      <li>Add your flight count if you know it, read the attempt weights rounded to legal increments, and take the plan to your handler.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>The style selector encodes the strategy you and your handler actually run: Safe keeps the opener conservative and the day predictable, Normal follows the classic ladder, Aggressive buys the third attempt the right to chase a PR at the cost of a lower-percentage safety net. Weeks-to-meet matters because a max estimated eight weeks out should be planned conservatively - the ladder assumes some progress but banks no fantasy.</p>
+    <p>Flight count is optional but useful for pacing: knowing whether you are in a big flight changes how long the warm-up window really is. Everything rounds to legal increments, so the plan you print is the plan you can load.</p>
+
+    <h2>Worked example</h2>
+    <p>A recent 150 kg x 2 at RPE 9 estimates a current 1RM of about 165 kg. With eight weeks to the meet and a Normal style, the planned ladder lands near 150 / 160 / 167.5 - an opener that is a comfortable triple, a second that banks the day, and a third with a real but earned shot at a PR.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>What actually changes between Safe, Normal and Aggressive?</summary><p>Mostly the third attempt and the size of the jumps: Safe keeps every attempt inside a range you could hit on a bad day, Normal follows the classic 90-plus ladder, Aggressive pushes the second up and gives the third genuine PR range. The opener barely moves between styles - that is the one number strategy should never gamble on.</p></details>
+      <details><summary>What if I hit a PR between planning and the meet?</summary><p>Re-run the planner with the new set - that is exactly what the recent-set input is for. A PR two weeks out moves the estimate; a PR eight weeks out mostly confirms the trend was right.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/competition-attempts">Competition Attempt Planner</a><span>Turn training data into three smart competition attempts per lift: safe openers, high-percentage seconds and record thirds. Free.</span></li>
+      <li><a href="/tools/meet-day-mode">Meet Day Mode</a><span>A meet-day dashboard built around your goal total: attempt timer, rest windows and one-tap result sharing for all three lifts. Free.</span></li>
+      <li><a href="/tools/1rm-calculator">One Rep Max Calculator</a><span>Estimate your one rep max from any weight and reps set with 7 validated formulas. Kg and lb, percentage table included. Free, instant, no sign-up.</span></li>
+      <li><a href="/tools/rest-timer">Rest Timer & Warm-Up</a><span>Rest timer with strength-appropriate windows: 3-5 min for heavy sets, quick presets, warm-up pacing and a sound cue. Free, no app needed.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

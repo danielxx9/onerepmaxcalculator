@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Plate Loader - Whole-Session Plate Plan</title>
+<meta name="description" content="Enter your top set and your program's percentage scheme - the loader lists plates per side for every set of the session, collars and bar included. Free.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/plate-loader">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/plate-loader">
+<meta property="og:title" content="Smart Plate Loader - Whole-Session Plate Plan">
+<meta property="og:description" content="Enter your top set and your program's percentage scheme - the loader lists plates per side for every set of the session, collars and bar included. Free.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Smart Plate Loader - Whole-Session Plate Plan">
+<meta name="twitter:description" content="Enter your top set and your program's percentage scheme - the loader lists plates per side for every set of the session, collars and bar included. Free.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Smart Plate Loader","url":"https://onerepmaxcalculator.me/tools/plate-loader","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Enter your top set and your program's percentage scheme - the loader lists plates per side for every set of the session, collars and bar included. Free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Smart Plate Loader","item":"https://onerepmaxcalculator.me/tools/plate-loader"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does collar weight matter?","acceptedAnswer":{"@type":"Answer","text":"A pair of collars adds around 2.5 kg to the bar, which is a full change plate on light warm-up sets. Including it keeps every row exact - the loader adds it once to the bar, not per side."}},{"@type":"Question","name":"My gym mixes kg and lb plates - can it handle that?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose the mixed-gym plate set and the loader works out combinations across both systems, converting everything to the unit your bar is measured in."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="loader">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Smart Plate Loader
+  </div>
+
+  <h1>Smart Plate Loader</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">A percentage-based session means loading the bar six or eight times in an hour, and each load is its own little math problem. This tool solves the whole session at once: enter the weight of your top set and the percentage scheme your program uses, and it lists the exact plates per side for every set, in order.</p>
+
+    <section class="tab-panel tool-panel" id="panel-loader" role="tabpanel" aria-label="Smart Plate Loader">
+<div class="grid">
+    <div class="card">
+      <label>Top / working weight (<span class="u"></span>)<input type="number" id="ld-top" step="0.5" min="1" value="180"></label>
+      <label>Warm-up percentages (comma separated)<input type="text" id="ld-pcts" value="0, 40, 55, 70, 80, 90, 100"></label>
+      <label>Bar weight (<span class="u"></span>)<input type="number" id="ld-bar" step="0.5" min="0" value="20"></label>
+      <label>Collar weight per side (<span class="u"></span>)<input type="number" id="ld-collar" step="0.25" min="0" value="2.5"></label>
+      <label>Plate set
+        <select id="ld-set">
+          <option value="kg">Kilogram competition plates</option>
+          <option value="lb">Pound plates</option>
+          <option value="mixed">Mixed gym (kg + lb plates in kg)</option>
+        </select>
+      </label>
+      <label class="checkgrid"><input type="checkbox" id="ld-optimise" checked> Prefer fewer plate changes (may use one more plate)</label>
+      <p id="ld-error" class="error" role="alert"></p>
+    </div>
+    <div class="card">
+      <div id="ld-summary" class="big" style="font-size:1.2rem;">&mdash;</div>
+      <div id="ld-table-wrap"></div>
+      <p class="muted" style="font-size:.8rem;">Plates are listed per side, heaviest first (inside). Colours follow IPF convention: 25 red, 20 blue, 15 yellow, 10 green, 5 white, 2.5 black/red, 1.25 chrome.</p>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=loader">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Smart Plate Loader</h2>
+    <ol>
+      <li>Enter the weight of your top set - every other set scales from it.</li>
+      <li>Type your percentage scheme as a list, for example 0, 40, 55, 70, 80, 90, 100 (the default matches a common warm-up-plus-work pattern).</li>
+      <li>Set your bar weight and collar weight, and choose your plate set: kg competition, pound plates, or mixed gym.</li>
+      <li>Read the session plan: each set shows its percentage, its exact load and the plates per side; enable optimise if you want fewer plate swaps across the session.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>It accounts for the parts other loaders skip. Bar weight and collar weight are entered separately and included in every row, because a pair of collars really does change the plate math on small jumps. You choose the plate universe - kilogram competition plates, pound plates, or a mixed gym where kg and lb plates share the rack - and an optimise mode trades a slightly off number for fewer plate changes between sets.</p>
+    <p>The result reads like a worksheet: set by set, percentages to loads to exact per-side plates, so session loading becomes a checklist instead of arithmetic under fatigue.</p>
+
+    <h2>Worked example</h2>
+    <p>Top set 180 kg with the default scheme 40/55/70/80/90/100 percent gives working loads of 72, 99, 126, 144, 162 and 180 kg - which on a 20 kg bar with 2.5 kg collars load as 72.5, 100, 125, 145, 162.5 and 180 kg. For the first set that is a single 25 kg plate per side; the tool lists it so you never re-derive it mid-session.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>Why does collar weight matter?</summary><p>A pair of collars adds around 2.5 kg to the bar, which is a full change plate on light warm-up sets. Including it keeps every row exact - the loader adds it once to the bar, not per side.</p></details>
+      <details><summary>My gym mixes kg and lb plates - can it handle that?</summary><p>Yes. Choose the mixed-gym plate set and the loader works out combinations across both systems, converting everything to the unit your bar is measured in.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/plate-calculator">Plate Calculator</a><span>Work out exactly which plates to load per side for any target weight, including bar weight and kg/lb plate sets. Free, instant, no ads.</span></li>
+      <li><a href="/tools/warm-up-calculator">Warm-Up Calculator</a><span>Generate a warm-up ramp from the empty bar to your work weight: percentage steps, rep counts, rest gaps and plate-aware rounding. Free and instant.</span></li>
+      <li><a href="/tools/percentage-calculator">Percentage Calculator</a><span>Turn your 1RM into a full percentage load chart - standard steps or your own like 72.5 and 87.5 percent, rounded to your plates. Kg and lb, free.</span></li>
+      <li><a href="/tools/weight-converter">Weight Conversion Calculator</a><span>Convert any barbell load between kilograms and pounds with adjustable precision, plus a quick kg/lb/stone reference table. Free and instant.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

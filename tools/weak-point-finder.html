@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weak-Point Finder - Fix Your Lift Sticking Points</title>
+<meta name="description" content="Compare your squat, bench and deadlift ratios against balanced strength profiles and find which lift - and which phase - is holding your total back. Free.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/weak-point-finder">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/weak-point-finder">
+<meta property="og:title" content="Weak-Point Finder - Fix Your Lift Sticking Points">
+<meta property="og:description" content="Compare your squat, bench and deadlift ratios against balanced strength profiles and find which lift - and which phase - is holding your total back. Free.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Weak-Point Finder - Fix Your Lift Sticking Points">
+<meta name="twitter:description" content="Compare your squat, bench and deadlift ratios against balanced strength profiles and find which lift - and which phase - is holding your total back. Free.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Weak-Point Finder","url":"https://onerepmaxcalculator.me/tools/weak-point-finder","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Compare your squat, bench and deadlift ratios against balanced strength profiles and find which lift - and which phase - is holding your total back. Free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Weak-Point Finder","item":"https://onerepmaxcalculator.me/tools/weak-point-finder"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"My deadlift is always far ahead of my squat - is that a problem?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily: limb lengths and leverages shift these ratios between individuals. What matters is the trend - a ratio drifting further out of balance over several blocks is worth programming against; one that has been stable for years is probably just how you are built."}},{"@type":"Question","name":"How often do ratios meaningfully change?","acceptedAnswer":{"@type":"Answer","text":"Slowly - block by block, not session by session. Re-check after each block, and treat a ratio that refuses to move despite honest work as the signal to change the approach for that lift, not to add more of the same."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="weak">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Weak-Point Finder
+  </div>
+
+  <h1>Weak-Point Finder</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">Almost every plateau is a ratio problem wearing a disguise. The bench that stalls at lockout, the squat that dies two-thirds up, the deadlift that never feels heavy off the floor but grinds at the top - each is one part of a lift lagging the rest, and the lift only improves when that part does.</p>
+
+    <section class="tab-panel tool-panel" id="panel-weak" role="tabpanel" aria-label="Weak-Point Finder">
+<div class="grid">
+    <div class="card">
+      <label>Squat 1RM (<span class="u"></span>)<input type="number" id="wk-squat" min="1" step="0.5" value="160" data-min="1" data-max="600"></label>
+      <label>Bench 1RM (<span class="u"></span>)<input type="number" id="wk-bench" min="1" step="0.5" value="110" data-min="1" data-max="500"></label>
+      <label>Deadlift 1RM (<span class="u"></span>)<input type="number" id="wk-dead" min="1" step="0.5" value="190" data-min="1" data-max="600"></label>
+      <p class="muted" style="font-size:.85rem;">Typical balanced raw lifter: bench &ge; 65&ndash;75% of squat, deadlift &ge; 110&ndash;125% of squat. Common coaching guidelines, not strict rules.</p>
+    </div>
+    <div class="card"><div id="wk-out"></div></div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=weak">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Weak-Point Finder</h2>
+    <ol>
+      <li>Enter your current bests for squat, bench and deadlift.</li>
+      <li>Read the ratio analysis: which lift is behind the balanced profile and by how much.</li>
+      <li>Follow the flagged phase - the finder names the likely sticking region and the accessory work that addresses it.</li>
+      <li>Re-run the check after each block; the ratios should move toward balance before your total moves much at all.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>This weak-point finder starts from the cheapest diagnosis there is: your three lift maxes compared as ratios against balanced strength profiles. Enter your squat, bench and deadlift and it flags which lift is lagging the pattern and which phase of that lift is the likely culprit, with the accessory focus that usually fixes it.</p>
+    <p>It will not replace a coach's eye or a video review - but it will stop you spending another block adding volume to the lift that was already your strongest, which is the most common self-diagnosis error in strength training.</p>
+
+    <h2>Worked example</h2>
+    <p>Bests of 140/110/190: the deadlift is 1.36 times the squat - a clear squat lag - while the squat sits at 1.27 times the bench, which is reasonable. The next block writes itself: bias squat volume (the flagged lift) rather than adding more deadlift work to the lift already carrying the total.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>My deadlift is always far ahead of my squat - is that a problem?</summary><p>Not necessarily: limb lengths and leverages shift these ratios between individuals. What matters is the trend - a ratio drifting further out of balance over several blocks is worth programming against; one that has been stable for years is probably just how you are built.</p></details>
+      <details><summary>How often do ratios meaningfully change?</summary><p>Slowly - block by block, not session by session. Re-check after each block, and treat a ratio that refuses to move despite honest work as the signal to change the approach for that lift, not to add more of the same.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/1rm-calculator">One Rep Max Calculator</a><span>Estimate your one rep max from any weight and reps set with 7 validated formulas. Kg and lb, percentage table included. Free, instant, no sign-up.</span></li>
+      <li><a href="/tools/lifter-archetype-calculator">Lifter Archetype & Imbalance Detector</a><span>Compare five lifts - squat, bench, deadlift, overhead press and row - against balanced ratios to see your archetype and where the gaps are. Free.</span></li>
+      <li><a href="/tools/bodyweight-ratio-calculator">Bodyweight Strength Ratio Calculator</a><span>Compute strength-to-bodyweight ratios for every lift - plus your own custom lifts - in one comparison table, with context for each. Free, kg and lb.</span></li>
+      <li><a href="/tools/program-builder">Program Builder</a><span>Build a custom block set by set - 5/3/1, percentage volume-to-peak, or RPE-based - with every load computed for your maxes. Free.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -66,6 +66,7 @@
 </script>
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/pages.css">
+<link rel="stylesheet" href="/article-premium.css">
 <!-- Open Graph & Twitter Cards -->
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://onerepmaxcalculator.me/articles/good-wilks-score">
@@ -95,8 +96,11 @@
     <a href="/">Home</a><span>&rsaquo;</span><a href="/articles/">Articles</a><span>&rsaquo;</span>Good Wilks Score
   </div>
 
+  <div class="article-shell">
+
+
   <h1>What Is a Good Wilks Score?</h1>
-  <p class="muted" style="font-size:13px;margin-bottom:1.5rem;">Published 25 October 2026 &middot; 7 min read</p>
+  <p class="article-meta">Published 25 October 2026 &middot; 7 min read</p>
 
   <p class="lead">The Wilks score exists to answer a fairness question: how strong is this lifter, once bodyweight is taken out of the equation? A 60 kg lifter totalling 400 kg and a 100 kg lifter totalling 500 kg are both strong, but in relative terms they are not equally strong. Wilks converts each total into a single comparable number. This guide explains what the score measures, the ranges lifters commonly cite from beginner to elite, and &mdash; more usefully &mdash; what actually moves your number.</p>
 
@@ -110,7 +114,8 @@
 
   <h2>So what is "good"? Commonly cited ranges</h2>
   <p>Wilks has no official ladder of ranks &mdash; "good" depends on federation, population, and purpose. That said, the lifting community has converged on rough bands that are useful for goal-setting. Treat these as orientation, not standards:</p>
-  <table>
+  <div class="table-scroll">
+  <table class="data-table">
   <caption>Commonly cited Wilks score ranges and what each level reflects</caption>
     <thead scope="col"><tr><th scope="col">Wilks (approx.)</th><th scope="col">Common description</th><th scope="col">What it usually reflects</th></tr></thead>
     <tbody>
@@ -122,17 +127,18 @@
       <tr><td>450+</td><td>Elite</td><td>Podium contention at national and international meets</td></tr>
     </tbody>
   </table>
+  </div>
   <p>Two caveats belong next to any table like this. First, these bands are community convention, not federation standards &mdash; check your own federation's qualifying totals for anything official. Second, scoring systems differ: DOTS and IPF GL points produce different numbers for the same lifter, and comparing a Wilks score to a DOTS score directly is a category error.</p>
 
   <div class="cta-box">
     <h3>Score Your Total Instantly</h3>
     <p>Enter your lifts and bodyweight to get Wilks 2020, DOTS, and IPF GL points side by side &mdash; no account, works offline.</p>
-    <a class="cta-button" href="/#tab=score">Open the Scoring Calculator &rarr;</a>
+    <a class="cta-button" href="/tools/wilks-dots-calculator">Open the Scoring Calculator &rarr;</a>
   </div>
 
   <h2>Wilks vs DOTS vs IPF GL points</h2>
   <p>Wilks is no longer the only &mdash; or even the most common &mdash; coefficient system. The IPF replaced Wilks with its own Gates-level (GL) points in 2020, and many raw meets now use DOTS, which is simpler and statistically better behaved at bodyweight extremes. All three systems do the same job: adjust a total for bodyweight. If your gym debates scores, first agree which system produced them.</p>
-  <p>For a deeper comparison of the two modern systems, see our <a href="/articles/dots-vs-ipf-gl">DOTS vs IPF GL guide</a>. And if you want age-adjusted context as well, the <a href="/#tab=percent">Strength Percentile</a> tool estimates where a total lands against competitive field distributions.</p>
+  <p>For a deeper comparison of the two modern systems, see our <a href="/articles/dots-vs-ipf-gl">DOTS vs IPF GL guide</a>. And if you want age-adjusted context as well, the <a href="/tools/percentage-calculator">Strength Percentile</a> tool estimates where a total lands against competitive field distributions.</p>
 
   <h2>How to actually raise your Wilks</h2>
   <h3>Raise the total &mdash; that is the lever</h3>
@@ -140,7 +146,7 @@
   <h3>Do not chase the score through bodyweight alone</h3>
   <p>Cutting weight purely to shrink the denominator is a poor trade outside a genuine competition context. You perform and recover worse, the total usually drops with you, and the math rarely pays. Let bodyweight follow your training, not the reverse.</p>
   <h3>Attack the weak lift</h3>
-  <p>Your total rises fastest when your weakest of the three lifts gets attention. Our <a href="/#tab=weak">Weak-Point Finder</a> and <a href="/#tab=builder">Program Builder</a> are built for exactly that: identify the lagging lift, give it a block of focused volume, and watch the coefficient arithmetic do the flattering.</p>
+  <p>Your total rises fastest when your weakest of the three lifts gets attention. Our <a href="/tools/weak-point-finder">Weak-Point Finder</a> and <a href="/tools/program-builder">Program Builder</a> are built for exactly that: identify the lagging lift, give it a block of focused volume, and watch the coefficient arithmetic do the flattering.</p>
   <h3>Keep the scoring version straight</h3>
   <p>When you log scores over months, note which formula and version produced each number. Tracking Wilks 2020 against an old Wilks chart will make progress look different than it is &mdash; consistency in scoring is as important as consistency in training.</p>
 
@@ -177,6 +183,8 @@
     <a class="cta-button" href="/">Open ORM Calc &rarr;</a>
   </div>
 
+  </div>
+
 </main>
 
 <footer class="page-footer">
@@ -185,9 +193,9 @@
       <h3 style="font-size: 1rem; margin-bottom: 1rem;">Calculators</h3>
       <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
         <li><a href="/">Home (All 35 Tools)</a></li>
-        <li><a href="/#tab=1rm">1RM Calculator</a></li>
-        <li><a href="/#tab=plate">Plate Loader</a></li>
-        <li><a href="/#tab=score">Wilks / DOTS / IPF</a></li>
+        <li><a href="/tools/1rm-calculator">1RM Calculator</a></li>
+        <li><a href="/tools/plate-calculator">Plate Loader</a></li>
+        <li><a href="/tools/wilks-dots-calculator">Wilks / DOTS / IPF</a></li>
         <li><a href="/#tab=tracker">Training Tracker</a></li>
       </ul>
     </div>

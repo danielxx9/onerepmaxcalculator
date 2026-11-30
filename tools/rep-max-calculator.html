@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rep Max Calculator - Predict Loads for 2 to 20 Reps</title>
+<meta name="description" content="Predict your max for any rep count from a set you already did, or the load to target from your 1RM. Table from 1 to 20 reps, kg and lb, free.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/rep-max-calculator">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/rep-max-calculator">
+<meta property="og:title" content="Rep Max Calculator - Predict Loads for 2 to 20 Reps">
+<meta property="og:description" content="Predict your max for any rep count from a set you already did, or the load to target from your 1RM. Table from 1 to 20 reps, kg and lb, free.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rep Max Calculator - Predict Loads for 2 to 20 Reps">
+<meta name="twitter:description" content="Predict your max for any rep count from a set you already did, or the load to target from your 1RM. Table from 1 to 20 reps, kg and lb, free.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rep Max Calculator","url":"https://onerepmaxcalculator.me/tools/rep-max-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Predict your max for any rep count from a set you already did, or the load to target from your 1RM. Table from 1 to 20 reps, kg and lb, free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Rep Max Calculator","item":"https://onerepmaxcalculator.me/tools/rep-max-calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate are rep max predictions at high rep counts?","acceptedAnswer":{"@type":"Answer","text":"Below 8 reps the estimates sit close to a true max; from about 12 reps up, fatigue dominates and every formula drifts. Treat the high rows as rough planning numbers only - and never grind a 15-rep set to 'test' them."}},{"@type":"Question","name":"Should I test rep maxes often?","acceptedAnswer":{"@type":"Answer","text":"No - the table already predicts them. Reserve real rep-max attempts for planned PR days; grinding near-failure sets weekly interferes with recovery and inflates injury risk."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="repmax">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Rep Max Calculator
+  </div>
+
+  <h1>Rep Max Calculator</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">A rep max is the heaviest weight you can lift for a given number of repetitions: your 3-rep max, your 5-rep max, your 10-rep max. Testing each of them separately would take weeks and a small mountain of fatigue. This calculator builds the whole table from one input, and it works in both directions.</p>
+
+    <section class="tab-panel tool-panel" id="panel-repmax" role="tabpanel" aria-label="Rep Max Calculator">
+<div class="grid">
+    <div class="card">
+      <label>One Rep Max (<span class="u"></span>)
+        <input type="number" id="rm-1rm" step="0.5" min="0.01" value="100">
+      </label>
+      <div class="row tight" style="align-items:end;">
+        <label style="flex:1;margin:0;">Or estimate from a set &mdash; weight
+          <input type="number" id="rm-src-weight" step="0.5" min="0.01" value="100">
+        </label>
+        <label style="flex:1;margin:0;">reps
+          <input type="number" id="rm-src-reps" step="1" min="1" max="36" value="5">
+        </label>
+        <button id="rm-use-estimate">Use</button>
+      </div>
+      <label>Formula
+        <select id="rm-formula"></select>
+      </label>
+      <label>Repetition range
+        <span class="row tight" style="margin-top:.2rem;">
+          <input type="number" id="rm-min" min="1" max="36" step="1" value="1" style="flex:1;">
+          <input type="number" id="rm-max" min="1" max="36" step="1" value="20" style="flex:1;">
+        </span>
+      </label>
+      <label class="checkgrid" style="margin-top:.2rem;">
+        <span><input type="checkbox" id="rm-compare"> Compare all formulas</span>
+      </label>
+      <div class="row no-print">
+        <button data-copy-table="#rm-table-wrap">Copy table</button>
+        <button data-csv-table="#rm-table-wrap" data-filename="rep-max-table.csv">Export CSV</button>
+        <button id="rm-share-card">Share card</button>
+        <button id="rm-print">Print</button>
+      </div>
+      <p id="rm-error" class="error" role="alert"></p>
+    </div>
+    <div class="card">
+      <p id="rm-summary" class="muted"></p>
+      <div class="table-scroll" id="rm-table-wrap"></div>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=repmax">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Rep Max Calculator</h2>
+    <ol>
+      <li>Choose your source: enter a known 1RM directly, or enter a set you actually did (weight and reps) and let the calculator derive it.</li>
+      <li>Set the rep range you want in the table - for example 1 to 12, or 3 to 20 for endurance-focused work.</li>
+      <li>Optionally enable formula comparison to see two prediction methods side by side.</li>
+      <li>Read the table, then round the loads you plan to use to your real plate increments before training.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>If you log a set - 120 kg for 8 reps - it estimates what your single, double, triple and everything up to a 20-rep max would be. If you already know your 1RM, it predicts the load you should handle at each rep count, which is exactly what you need when a program calls for a hard set of 6 or a heavy triple. A comparison switch overlays a second formula so you can see how much the prediction method itself matters.</p>
+    <p>Rep maxes matter because programs speak in rep targets, not just percentages. Knowing your predicted 8-rep max turns an instruction like three sets to a hard 8 into a concrete weight you can put on the bar before the first set, not after guessing wrong twice.</p>
+
+    <h2>Worked example</h2>
+    <p>Your Epley 1RM is 163 kg (from a 140 kg x 5 set). Working down the table: the predicted 3-rep max is about 148.5 kg, the 8-rep max about 129 kg, the 10-rep max about 122.5 kg, the 12-rep max about 116.5 kg, and the 20-rep max about 98 kg. The high-rep rows are planning numbers, not targets - fatigue dominates there and every formula drifts.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>How accurate are rep max predictions at high rep counts?</summary><p>Below 8 reps the estimates sit close to a true max; from about 12 reps up, fatigue dominates and every formula drifts. Treat the high rows as rough planning numbers only - and never grind a 15-rep set to 'test' them.</p></details>
+      <details><summary>Should I test rep maxes often?</summary><p>No - the table already predicts them. Reserve real rep-max attempts for planned PR days; grinding near-failure sets weekly interferes with recovery and inflates injury risk.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/1rm-calculator">One Rep Max Calculator</a><span>Estimate your one rep max from any weight and reps set with 7 validated formulas. Kg and lb, percentage table included. Free, instant, no sign-up.</span></li>
+      <li><a href="/tools/percentage-calculator">Percentage Calculator</a><span>Turn your 1RM into a full percentage load chart - standard steps or your own like 72.5 and 87.5 percent, rounded to your plates. Kg and lb, free.</span></li>
+      <li><a href="/tools/training-max-calculator">Training Max Calculator</a><span>Compute a sustainable training max from your true 1RM, with loading at TM percentages and clear guidance on when to reset it. Kg and lb, free.</span></li>
+      <li><a href="/tools/warm-up-calculator">Warm-Up Calculator</a><span>Generate a warm-up ramp from the empty bar to your work weight: percentage steps, rep counts, rest gaps and plate-aware rounding. Free and instant.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

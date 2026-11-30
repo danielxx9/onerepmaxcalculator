@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strength-to-Weight Ratio Calculator</title>
+<meta name="description" content="Compute strength-to-bodyweight ratios for every lift - plus your own custom lifts - in one comparison table, with context for each. Free, kg and lb.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/bodyweight-ratio-calculator">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/bodyweight-ratio-calculator">
+<meta property="og:title" content="Strength-to-Weight Ratio Calculator">
+<meta property="og:description" content="Compute strength-to-bodyweight ratios for every lift - plus your own custom lifts - in one comparison table, with context for each. Free, kg and lb.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Strength-to-Weight Ratio Calculator">
+<meta name="twitter:description" content="Compute strength-to-bodyweight ratios for every lift - plus your own custom lifts - in one comparison table, with context for each. Free, kg and lb.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bodyweight Strength Ratio Calculator","url":"https://onerepmaxcalculator.me/tools/bodyweight-ratio-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Compute strength-to-bodyweight ratios for every lift - plus your own custom lifts - in one comparison table, with context for each. Free, kg and lb.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Bodyweight Strength Ratio Calculator","item":"https://onerepmaxcalculator.me/tools/bodyweight-ratio-calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good strength-to-weight ratio?","acceptedAnswer":{"@type":"Answer","text":"Rough intermediate markers commonly cited are around 1.5x bodyweight squat, 1x bench and 2x deadlift, with advanced lifters well past those. Use them as direction, not doctrine - proportions and specialities move the targets."}},{"@type":"Question","name":"Why track ratios instead of totals?","acceptedAnswer":{"@type":"Answer","text":"Totals rise with bodyweight almost automatically; ratios show whether strength actually outpaced scale weight. They are also the only fair comparison across training partners of different sizes."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="ratio">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Bodyweight Strength Ratio Calculator
+  </div>
+
+  <h1>Bodyweight Strength Ratio Calculator</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">Your strength-to-weight ratio - lift divided by bodyweight - is the fairest single strength number there is. Totals favour heavy lifters; absolute comparisons between a 60 kg and a 100 kg lifter say nothing. Ratios put a 2x bodyweight deadlift and a 2x bodyweight deadlift on the same line regardless of who lifted it, which is exactly how weight-class sports think.</p>
+
+    <section class="tab-panel tool-panel" id="panel-ratio" role="tabpanel" aria-label="Bodyweight Strength Ratio Calculator">
+<div class="grid">
+    <div class="card">
+      <label>Bodyweight (<span class="u"></span>)
+        <input type="number" id="br-bw" step="0.1" min="20" value="80">
+      </label>
+      <label>Exercise
+        <select id="br-exercise">
+          <option value="bench">Bench Press</option>
+          <option value="squat">Squat</option>
+          <option value="deadlift">Deadlift</option>
+          <option value="press">Overhead Press</option>
+          <option value="row">Barbell Row</option>
+          <option value="custom">Custom...</option>
+        </select>
+      </label>
+      <label id="br-custom-wrap" class="hidden">Custom exercise name
+        <input type="text" id="br-custom" placeholder="e.g. Weighted Pull-Up">
+      </label>
+      <label>Weight lifted (<span class="u"></span>)
+        <input type="number" id="br-lift" step="0.5" min="0.01" value="100">
+      </label>
+      <div class="row no-print">
+        <button id="br-add" class="primary">Add to comparison</button>
+        <button id="br-clear">Clear</button>
+        <button data-copy-table="#br-table-wrap">Copy table</button>
+        <button data-csv-table="#br-table-wrap" data-filename="bodyweight-ratios.csv">Export CSV</button>
+      </div>
+      <p id="br-error" class="error" role="alert"></p>
+    </div>
+    <div class="card">
+      <div class="big" id="br-result">&mdash;</div>
+      <div id="br-breakdown" class="breakdown"></div>
+      <p id="br-animal" class="muted"></p>
+      <h3>Comparison</h3>
+      <div class="table-scroll" id="br-table-wrap"></div>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=ratio">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Bodyweight Strength Ratio Calculator</h2>
+    <ol>
+      <li>Enter your bodyweight once - every ratio is computed against it.</li>
+      <li>Add each lift with its value, choosing from the exercise list or typing a custom lift name.</li>
+      <li>Press 'Add to comparison' for each; the table grows row by row.</li>
+      <li>Read the ratio column for balance across lifts, then copy or export the table for your training log.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>This calculator builds a ratio table for as many lifts as you want to compare: pick the standard lifts, or add custom ones like a weighted pull-up or a farmer's carry handle, and each row shows lift divided by bodyweight. Adding entries one at a time means the table grows into a personal profile you can copy or export.</p>
+    <p>Ratios also expose training bias. A deadlift ratio far above the squat ratio usually says posterior chain is ahead of quads; a bench ratio far above the row ratio says pressing is outpacing pulling - both are program decisions hiding in a division.</p>
+
+    <h2>Worked example</h2>
+    <p>At 80 kg bodyweight: a 160 kg deadlift is 2.0x, a 120 kg squat 1.5x, an 80 kg bench 1.0x, and a 40 kg weighted pull-up adds 0.5x bodyweight of load. Laid out in one table, the profile reads balanced-to-posterior-dominant - and the pull-up row gives upper-body relative strength a number it normally never gets.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>What is a good strength-to-weight ratio?</summary><p>Rough intermediate markers commonly cited are around 1.5x bodyweight squat, 1x bench and 2x deadlift, with advanced lifters well past those. Use them as direction, not doctrine - proportions and specialities move the targets.</p></details>
+      <details><summary>Why track ratios instead of totals?</summary><p>Totals rise with bodyweight almost automatically; ratios show whether strength actually outpaced scale weight. They are also the only fair comparison across training partners of different sizes.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/wilks-dots-calculator">Wilks / DOTS / IPF GL Calculator</a><span>Score any total with Wilks (2020 revision), DOTS and IPF GL points side by side, so you always use the system your meet or leaderboard requires. Free.</span></li>
+      <li><a href="/tools/strength-standards-calculator">Strength Standards Calculator</a><span>Compare squat, bench, deadlift, press and row against published strength standards for your bodyweight and sex, in kg or lb. Free.</span></li>
+      <li><a href="/tools/strength-percentile">Strength Percentile</a><span>See which percentile of lifters your squat, bench, deadlift and total land in for your bodyweight, age and sex. Kg and lb, free and instant.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

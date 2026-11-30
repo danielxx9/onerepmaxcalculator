@@ -213,3 +213,21 @@ tbody tr:hover { background: var(--accent-2); }
 }
 /* --- audit fix: cta-box h2 (heading-level fix) --- */
 .cta-box h2{margin:0 0 1rem 0;padding-bottom:0;border-bottom:none;font-size:1.4rem;}
+
+/* ---- tool pages (added by build_tool_pages.py) ---- */
+.tool-panel{margin:2rem 0 2.5rem;padding:1.25rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);max-width:100%;}
+.tool-meta{font-size:13px;margin:0 0 1.25rem;}
+.seo-content h2{margin-top:2.2rem;}
+.seo-content ol,.seo-content ul{margin:.75rem 0 1.25rem;padding-left:1.4rem;}
+.seo-content li{margin:.35rem 0;}
+.faq-list details{margin:.75rem 0;padding:.85rem 1rem;border:1px solid var(--line);border-radius:8px;background:var(--panel);}
+.faq-list summary{font-weight:600;cursor:pointer;}
+.faq-list details[open] summary{margin-bottom:.6rem;}
+.related-tools ul{list-style:none;padding:0;margin:0;}
+.related-tools li{margin:.6rem 0;padding:.7rem .9rem;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 6px 6px 0;}
+.related-tools a{font-weight:600;}
+.related-tools span{display:block;color:var(--muted,#666);font-size:.92rem;margin-top:.15rem;}
+.tool-cards{list-style:none;padding:0;margin:0 0 1.5rem;}
+.tool-cards li{margin:0 0 .8rem;padding:.7rem 1rem;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 6px 6px 0;}
+.tool-cards a{font-weight:700;}
+.tool-cards span{display:block;color:var(--muted,#666);font-size:.92rem;margin-top:.15rem;}

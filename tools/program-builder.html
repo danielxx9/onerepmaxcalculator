@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program Builder - Custom Percentage Training Blocks</title>
+<meta name="description" content="Build a custom block set by set - 5/3/1, percentage volume-to-peak, or RPE-based - with every load computed for your maxes. Free.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/program-builder">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/program-builder">
+<meta property="og:title" content="Program Builder - Custom Percentage Training Blocks">
+<meta property="og:description" content="Build a custom block set by set - 5/3/1, percentage volume-to-peak, or RPE-based - with every load computed for your maxes. Free.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Program Builder - Custom Percentage Training Blocks">
+<meta name="twitter:description" content="Build a custom block set by set - 5/3/1, percentage volume-to-peak, or RPE-based - with every load computed for your maxes. Free.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Program Builder","url":"https://onerepmaxcalculator.me/tools/program-builder","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Build a custom block set by set - 5/3/1, percentage volume-to-peak, or RPE-based - with every load computed for your maxes. Free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Program Builder","item":"https://onerepmaxcalculator.me/tools/program-builder"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Generator or builder - which one should I use?","acceptedAnswer":{"@type":"Answer","text":"Generator if you want a proven block immediately; builder if you already have a structure in mind and only need the arithmetic done. Many lifters generate first, then import the parts they like into the builder and edit from there."}},{"@type":"Question","name":"How do I progress between blocks?","acceptedAnswer":{"@type":"Answer","text":"Re-test or estimate new maxes, then rebuild the block on the new numbers - or use the training max approach and raise the TM a small step while keeping the structure identical. Either way the builder recomputes every load from the inputs you change."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="builder">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Program Builder
+  </div>
+
+  <h1>Program Builder</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">The program generator writes you a proven block; the program builder lets you write your own. It is for lifters who already know roughly what they want - a volume phase into a strength phase into a peak, a 5/3/1 variant with extra back-off work, an autoregulated block that follows RPE - and need the arithmetic done honestly rather than designed for them.</p>
+
+    <section class="tab-panel tool-panel" id="panel-builder" role="tabpanel" aria-label="Program Builder">
+<div class="grid">
+    <div class="card">
+      <label>Method
+        <select id="pb-method">
+          <option value="531">5/3/1 (Wendler, training max 90%)</option>
+          <option value="linear">Percentage block (volume &rarr; strength &rarr; peak)</option>
+          <option value="rpe">RPE-based (autoregulated)</option>
+        </select>
+      </label>
+      <label>Weeks<input type="number" id="pb-weeks" min="4" max="12" step="1" value="8" data-min="4" data-max="12"></label>
+      <label>Squat 1RM (<span class="u"></span>)<input type="number" id="pb-squat" min="1" step="0.5" value="160" data-min="1" data-max="600"></label>
+      <label>Bench 1RM (<span class="u"></span>)<input type="number" id="pb-bench" min="1" step="0.5" value="110" data-min="1" data-max="500"></label>
+      <label>Deadlift 1RM (<span class="u"></span>)<input type="number" id="pb-dead" min="1" step="0.5" value="190" data-min="1" data-max="600"></label>
+      <label>Rounding (<span class="u"></span>)<input type="number" id="pb-round" min="0.5" step="0.5" value="2.5" data-min="0.5" data-max="10"></label>
+      <div class="row-btns"><button id="pb-print">Print program</button></div>
+    </div>
+    <div class="card"><div id="pb-out" class="table-scroll"></div></div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=builder">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Program Builder</h2>
+    <ol>
+      <li>Pick the method: 5/3/1 (training max 90 percent), a percentage volume-to-strength-to-peak block, or RPE-based autoregulation.</li>
+      <li>Set the block length in weeks and enter your squat, bench and deadlift maxes - rounding defaults to 2.5 kg / 5 lb.</li>
+      <li>Define the weekly structure: the builder computes each prescribed load from your maxes and method automatically.</li>
+      <li>Print the finished program, or export it and keep editing - every change recalculates the affected loads instantly.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>You choose the method (5/3/1 with its 90 percent training max, a percentage block that moves from volume to strength to peak, or an RPE-based autoregulated plan), set the weeks, enter your maxes per lift and your rounding step. Every session you define is computed against those inputs: percentages become loads, loads become plate-rounded numbers, and the finished block prints cleanly for gym use.</p>
+    <p>Because the builder shares the site's settings and tracker, your maxes can arrive pre-filled, and every load respects the kg/lb and rounding preferences you set once.</p>
+
+    <h2>Worked example</h2>
+    <p>A percentage block starting with a volume phase: week one's squat day at 70 percent of a 160 kg max computes to 112 kg, which rounds to 112.5 kg on your plates. The same inputs at week six's 85 percent strength week return 137.5 kg - the whole block's loading curve, computed once and rounded everywhere.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>Generator or builder - which one should I use?</summary><p>Generator if you want a proven block immediately; builder if you already have a structure in mind and only need the arithmetic done. Many lifters generate first, then import the parts they like into the builder and edit from there.</p></details>
+      <details><summary>How do I progress between blocks?</summary><p>Re-test or estimate new maxes, then rebuild the block on the new numbers - or use the training max approach and raise the TM a small step while keeping the structure identical. Either way the builder recomputes every load from the inputs you change.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/program-generator">Program Generator</a><span>Generate a full training block from your maxes in four styles - Linear, 5/3/1, GZCLP, PHUL - with every load computed and exportable as CSV. Free.</span></li>
+      <li><a href="/tools/training-max-calculator">Training Max Calculator</a><span>Compute a sustainable training max from your true 1RM, with loading at TM percentages and clear guidance on when to reset it. Kg and lb, free.</span></li>
+      <li><a href="/tools/percentage-calculator">Percentage Calculator</a><span>Turn your 1RM into a full percentage load chart - standard steps or your own like 72.5 and 87.5 percent, rounded to your plates. Kg and lb, free.</span></li>
+      <li><a href="/tools/plate-loader">Smart Plate Loader</a><span>Enter your top set and your program's percentage scheme - the loader lists plates per side for every set of the session, collars and bar included. Free.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competition Attempt Planner - Openers to Thirds</title>
+<meta name="description" content="Turn training data into three smart competition attempts per lift: safe openers, high-percentage seconds and record thirds. Free.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/competition-attempts">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/competition-attempts">
+<meta property="og:title" content="Competition Attempt Planner - Openers to Thirds">
+<meta property="og:description" content="Turn training data into three smart competition attempts per lift: safe openers, high-percentage seconds and record thirds. Free.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Competition Attempt Planner - Openers to Thirds">
+<meta name="twitter:description" content="Turn training data into three smart competition attempts per lift: safe openers, high-percentage seconds and record thirds. Free.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Competition Attempt Planner","url":"https://onerepmaxcalculator.me/tools/competition-attempts","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Turn training data into three smart competition attempts per lift: safe openers, high-percentage seconds and record thirds. Free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Competition Attempt Planner","item":"https://onerepmaxcalculator.me/tools/competition-attempts"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What percentages should each attempt be?","acceptedAnswer":{"@type":"Answer","text":"A common pattern is an opener around 90-92 percent of the day's target, a second near 96-97 percent, and a third at 100-102 percent if the day earns it. The exact numbers matter less than the rule behind them: the opener must be makeable on your worst day, and only the third attempt is allowed to be ambitious."}},{"@type":"Question","name":"Should the opener ever change on meet day?","acceptedAnswer":{"@type":"Answer","text":"Only downward for genuinely bad days - never upward because warm-ups flew. The whole strategy of attempt selection is built on the opener being a certainty; promote the ambition to the second and third attempts instead."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="attempts">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Competition Attempt Planner
+  </div>
+
+  <h1>Competition Attempt Planner</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">Attempt selection is where meets are won and lost. Too ambitious an opener and you spend the day chasing yourself; too timid a third and you leave kilograms on the platform that your training had already earned. The conventions are well established - openers you could triple, seconds around high 90s, thirds that risk a PR - but applying them to your actual numbers, your federation's plate increments and your target total is arithmetic under pressure.</p>
+
+    <section class="tab-panel tool-panel" id="panel-attempts" role="tabpanel" aria-label="Competition Attempt Planner">
+<div class="grid">
+    <div class="card">
+      <label>Minimum increment (<span class="u"></span>)
+        <select id="at-increment"></select>
+      </label>
+      <label>Rounding increment (<span class="u"></span>)
+        <select id="at-round"></select>
+      </label>
+      <label>Target total (<span class="u"></span>) &mdash; optional
+        <input type="number" id="at-target-total" step="0.5" min="0" value="580">
+      </label>
+      <div class="row tight">
+        <button id="at-split">Split target across lifts</button>
+        <button id="at-use-prs">Fill from tracker PRs</button>
+      </div>
+      <label>Squat target (<span class="u"></span>)
+        <input type="number" id="at-squat" step="0.5" min="0" value="200">
+      </label>
+      <label>Bench press target (<span class="u"></span>)
+        <input type="number" id="at-bench" step="0.5" min="0" value="140">
+      </label>
+      <label>Deadlift target (<span class="u"></span>)
+        <input type="number" id="at-dead" step="0.5" min="0" value="240">
+      </label>
+      <div class="row no-print">
+        <button id="at-recalc" class="primary">Recalculate attempts</button>
+        <button data-copy-table="#at-table-wrap">Copy plan</button>
+        <button data-csv-table="#at-table-wrap" data-filename="attempt-plan.csv">Export CSV</button>
+        <button id="at-share-card">Share card</button>
+        <button id="at-print">Print</button>
+      </div>
+      <p id="at-error" class="error" role="alert"></p>
+      <p class="muted">These are estimates, not guaranteed competition results. Verify attempt
+        increments against your federation's rules before submitting.</p>
+    </div>
+    <div class="card">
+      <p id="at-summary" class="muted"></p>
+      <div class="table-scroll" id="at-table-wrap"></div>
+      <div id="at-projection" class="breakdown"></div>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=attempts">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Competition Attempt Planner</h2>
+    <ol>
+      <li>Enter your target total for the meet - the planner splits it across squat, bench and deadlift - or enter per-lift targets directly.</li>
+      <li>Set your federation's increment and rounding so every attempt is a legal, loadable weight.</li>
+      <li>Read the three attempts per lift: a confident opener, a high-percentage second, and a third that chases the number.</li>
+      <li>Copy, export as CSV or print the plan, and share the card with your handler before meet day.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>This competition attempt planner does that arithmetic in advance. Enter a target total and it splits it sensibly across the three lifts; enter your per-lift bests instead and it builds the attempt ladder directly. Every attempt is rounded to your federation's legal plate increments, because an attempt weight that cannot be loaded is not an attempt.</p>
+    <p>The plan is a starting point, not a script: warm-ups feel different on the day, and the planner's job is to make sure your defaults are already sound before the nerves get a vote. Copy, export or print the plan - and share the card with your handler so everyone knows the plan before the flight is called.</p>
+
+    <h2>Worked example</h2>
+    <p>A 580 kg target splits to roughly 200 kg squat, 140 kg bench and 240 kg deadlift. The attempt ladder reads: squat 182.5 / 192.5 / 202.5, bench 127.5 / 135 / 142.5, deadlift 217.5 / 232.5 / 245 - openers that are triples on your worst day, seconds that bank the total, thirds that only fire if the day is going well.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>What percentages should each attempt be?</summary><p>A common pattern is an opener around 90-92 percent of the day's target, a second near 96-97 percent, and a third at 100-102 percent if the day earns it. The exact numbers matter less than the rule behind them: the opener must be makeable on your worst day, and only the third attempt is allowed to be ambitious.</p></details>
+      <details><summary>Should the opener ever change on meet day?</summary><p>Only downward for genuinely bad days - never upward because warm-ups flew. The whole strategy of attempt selection is built on the opener being a certainty; promote the ambition to the second and third attempts instead.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/meet-attempt-planner">Meet Attempt Planner</a><span>Plan meet attempts from your current form: enter a recent set with RPE, weeks to the meet and your style - safe, normal or aggressive. Free.</span></li>
+      <li><a href="/tools/meet-day-mode">Meet Day Mode</a><span>A meet-day dashboard built around your goal total: attempt timer, rest windows and one-tap result sharing for all three lifts. Free.</span></li>
+      <li><a href="/tools/wilks-dots-calculator">Wilks / DOTS / IPF GL Calculator</a><span>Score any total with Wilks (2020 revision), DOTS and IPF GL points side by side, so you always use the system your meet or leaderboard requires. Free.</span></li>
+      <li><a href="/tools/1rm-calculator">One Rep Max Calculator</a><span>Estimate your one rep max from any weight and reps set with 7 validated formulas. Kg and lb, percentage table included. Free, instant, no sign-up.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

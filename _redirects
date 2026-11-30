@@ -52,40 +52,44 @@
 
 # ---- standalone tool pages removed (duplicates of the homepage SPA) ----
 # each 301s to the homepage with the tool's tab pre-opened (#tab=...)
-/bodyweight-ratio-calculator /#tab=ratio 301
-/bulk-session-calculator /#tab=bulk 301
-/calculator-reference /#tab=selftest 301
+/bodyweight-ratio-calculator  /tools/bodyweight-ratio-calculator  301
+/bulk-session-calculator  /tools/bulk-calculator  301
+/calculator-reference  /tools/1rm-self-test  301
 /calculator-settings /#tab=settings 301
-/competition-attempts /#tab=attempts 301
+/competition-attempts  /tools/competition-attempts  301
 /data-export /#tab=data 301
-/goal-tracker /#tab=goal 301
-/lifter-archetype-calculator /#tab=imbalance 301
+/goal-tracker  /tools/goal-tracker  301
+/lifter-archetype-calculator  /tools/lifter-archetype-calculator  301
 /lifter-comparison /#tab=compare 301
 /lifter-profile /#tab=profile 301
-/meet-day-mode /#tab=meet 301
-/meet-planner /#tab=planner 301
+/meet-day-mode  /tools/meet-day-mode  301
+/meet-planner  /tools/meet-attempt-planner  301
 /milestone-badges /#tab=badges 301
-/percentage-calculator /#tab=percent 301
+/percentage-calculator  /tools/percentage-calculator  301
 /plate-game /#tab=game 301
-/program-builder /#tab=builder 301
-/program-generator /#tab=program 301
-/progress-forecast /#tab=forecast 301
-/readiness-calculator /#tab=readiness 301
-/recovery-score /#tab=fatigue 301
-/rep-max-calculator /#tab=repmax 301
-/rest-timer /#tab=timer 301
-/smart-plate-loader /#tab=loader 301
-/strength-percentile /#tab=percentile 301
-/strength-standards-calculator /#tab=standards 301
+/program-builder  /tools/program-builder  301
+/program-generator  /tools/program-generator  301
+/progress-forecast  /tools/progress-forecast  301
+/readiness-calculator  /tools/readiness-calculator  301
+/recovery-score  /tools/recovery-score  301
+/rep-max-calculator  /tools/rep-max-calculator  301
+/rest-timer  /tools/rest-timer  301
+/smart-plate-loader  /tools/plate-loader  301
+/strength-percentile  /tools/strength-percentile  301
+/strength-standards-calculator  /tools/strength-standards-calculator  301
 /training-log /#tab=log 301
-/training-max-calculator /#tab=tm 301
-/velocity-1rm-calculator /#tab=velocity 301
-/warm-up-calculator /#tab=warmup 301
-/weak-point-finder /#tab=weak 301
-/weight-converter /#tab=convert 301
+/training-max-calculator  /tools/training-max-calculator  301
+/velocity-1rm-calculator  /tools/velocity-1rm-calculator  301
+/warm-up-calculator  /tools/warm-up-calculator  301
+/weak-point-finder  /tools/weak-point-finder  301
+/weight-converter  /tools/weight-converter  301
 
 # ---- retired calculator URLs (Nov 10 crawl: live 200 SPA duplicates, listed in live sitemap) ----
-/1rm-calculator /#tab=1rm 301
-/plate-calculator /#tab=plate 301
+/1rm-calculator  /tools/1rm-calculator  301
+/plate-calculator  /tools/plate-calculator  301
 /training-tracker /#tab=tracker 301
-/wilks-dots-calculator /#tab=score 301
+/wilks-dots-calculator  /tools/wilks-dots-calculator  301
+
+# ---- directory roots: explicit 301 (cleaner than the auto-307) ----
+/tools       /tools/      301
+/articles    /articles/   301

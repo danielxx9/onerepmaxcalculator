@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strength Percentile Calculator - Where Do You Rank?</title>
+<meta name="description" content="See which percentile of lifters your squat, bench, deadlift and total land in for your bodyweight, age and sex. Kg and lb, free and instant.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/strength-percentile">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/strength-percentile">
+<meta property="og:title" content="Strength Percentile Calculator - Where Do You Rank?">
+<meta property="og:description" content="See which percentile of lifters your squat, bench, deadlift and total land in for your bodyweight, age and sex. Kg and lb, free and instant.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Strength Percentile Calculator - Where Do You Rank?">
+<meta name="twitter:description" content="See which percentile of lifters your squat, bench, deadlift and total land in for your bodyweight, age and sex. Kg and lb, free and instant.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Strength Percentile","url":"https://onerepmaxcalculator.me/tools/strength-percentile","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"See which percentile of lifters your squat, bench, deadlift and total land in for your bodyweight, age and sex. Kg and lb, free and instant.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Strength Percentile","item":"https://onerepmaxcalculator.me/tools/strength-percentile"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Percentile of what population, exactly?","acceptedAnswer":{"@type":"Answer","text":"Of the lifter population the tool's dataset represents - people who train and log these lifts, skewed toward people who train seriously. Treat the number as a ranking among that reference group, not among every adult alive; that is why age and bodyweight are inputs."}},{"@type":"Question","name":"Why does my percentile differ between sites?","acceptedAnswer":{"@type":"Answer","text":"Different datasets, different filters and different age handling all change the curve. Compare your own percentile only against the same site's numbers over time - that trend is the signal worth tracking."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="percentile">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Strength Percentile
+  </div>
+
+  <h1>Strength Percentile</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">Standards bands tell you novice from elite; percentiles tell you something more granular - roughly what share of lifters you are stronger than. A 60th-percentile squat means a typical training population would have about four in ten lifters ahead of you; that framing is honest in a way a label is not, and it moves as you move.</p>
+
+    <section class="tab-panel tool-panel" id="panel-percentile" role="tabpanel" aria-label="Strength Percentile">
+<div class="grid">
+    <div class="card">
+      <label>Sex<select id="pc-sex"><option value="male">Male</option><option value="female">Female</option></select></label>
+      <label>Age<input type="number" id="pc-age" min="14" max="90" step="1" value="28" data-min="14" data-max="90"></label>
+      <label>Bodyweight (<span class="u"></span>)<input type="number" id="pc-bw" min="35" max="250" step="0.1" value="80" data-min="35" data-max="250"></label>
+      <label>Squat (<span class="u"></span>)<input type="number" id="pc-squat" min="0" step="0.5" value="160" data-min="0" data-max="600"></label>
+      <label>Bench (<span class="u"></span>)<input type="number" id="pc-bench" min="0" step="0.5" value="110" data-min="0" data-max="500"></label>
+      <label>Deadlift (<span class="u"></span>)<input type="number" id="pc-dead" min="0" step="0.5" value="190" data-min="0" data-max="600"></label>
+      <div class="row-btns"><button id="pc-share">Share card</button></div>
+    </div>
+    <div class="card">
+      <div class="big" id="pc-big">&mdash;</div>
+      <p id="pctl-summary" class="muted"></p>
+      <div class="meter" aria-hidden="true"><i id="pc-meter" style="width:50%"></i></div>
+      <div id="pc-detail" class="breakdown" style="margin-top:.8rem;"></div>
+      <p class="muted" style="font-size:.8rem;">Estimate: DOTS score compared with an approximate distribution of raw competition lifters, with an approximate age adjustment. Gym-goer percentiles would be higher.</p>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=percentile">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Strength Percentile</h2>
+    <ol>
+      <li>Enter your age, bodyweight and sex.</li>
+      <li>Enter your best squat, bench and deadlift - meet PRs or solid gym maxes, whichever population you want to be ranked against.</li>
+      <li>Read the percentile for each lift and for your total.</li>
+      <li>Use the weakest lift's percentile as your next block's target, and share the card if you want a timestamped snapshot.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>This calculator ranks your squat, bench press, deadlift and total by percentile, adjusted for the things that actually change the comparison: bodyweight, age and sex. Enter those plus your three bests and it returns each lift's percentile and an overall picture, with a shareable card if you want to post the result.</p>
+    <p>Use it to calibrate expectations: a lifter who is 70th percentile on deadlift and 40th on bench has a very concrete answer to 'what should my next block focus on?' - and a percentile target is a more motivating goal than an absolute number pulled from a random forum post.</p>
+
+    <h2>Worked example</h2>
+    <p>A 28-year-old male lifter at 80 kg bodyweight with 160/110/190 (a 460 kg total) gets a percentile reading per lift and overall. The useful part is the spread: if deadlift ranks a band higher than bench, the next block's bench focus writes itself - and re-running the same inputs after the block shows whether the ranking actually moved.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>Percentile of what population, exactly?</summary><p>Of the lifter population the tool's dataset represents - people who train and log these lifts, skewed toward people who train seriously. Treat the number as a ranking among that reference group, not among every adult alive; that is why age and bodyweight are inputs.</p></details>
+      <details><summary>Why does my percentile differ between sites?</summary><p>Different datasets, different filters and different age handling all change the curve. Compare your own percentile only against the same site's numbers over time - that trend is the signal worth tracking.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/strength-standards-calculator">Strength Standards Calculator</a><span>Compare squat, bench, deadlift, press and row against published strength standards for your bodyweight and sex, in kg or lb. Free.</span></li>
+      <li><a href="/tools/wilks-dots-calculator">Wilks / DOTS / IPF GL Calculator</a><span>Score any total with Wilks (2020 revision), DOTS and IPF GL points side by side, so you always use the system your meet or leaderboard requires. Free.</span></li>
+      <li><a href="/tools/bodyweight-ratio-calculator">Bodyweight Strength Ratio Calculator</a><span>Compute strength-to-bodyweight ratios for every lift - plus your own custom lifts - in one comparison table, with context for each. Free, kg and lb.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

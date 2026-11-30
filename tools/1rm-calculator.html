@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Rep Max Calculator - 7 Formulas (Epley, Brzycki)</title>
+<meta name="description" content="Estimate your one rep max from any weight and reps set with 7 validated formulas. Kg and lb, percentage table included. Free, instant, no sign-up.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/1rm-calculator">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/1rm-calculator">
+<meta property="og:title" content="One Rep Max Calculator - 7 Formulas (Epley, Brzycki)">
+<meta property="og:description" content="Estimate your one rep max from any weight and reps set with 7 validated formulas. Kg and lb, percentage table included. Free, instant, no sign-up.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One Rep Max Calculator - 7 Formulas (Epley, Brzycki)">
+<meta name="twitter:description" content="Estimate your one rep max from any weight and reps set with 7 validated formulas. Kg and lb, percentage table included. Free, instant, no sign-up.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"One Rep Max Calculator","url":"https://onerepmaxcalculator.me/tools/1rm-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Estimate your one rep max from any weight and reps set with 7 validated formulas. Kg and lb, percentage table included. Free, instant, no sign-up.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"One Rep Max Calculator","item":"https://onerepmaxcalculator.me/tools/1rm-calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate is a 1RM estimate compared to a real max?","acceptedAnswer":{"@type":"Answer","text":"For sets of 10 reps or fewer, well-validated formulas typically land within about 5 percent of a measured 1RM. Accuracy drops as rep counts rise because fatigue, not just load, starts limiting the set - the settings cap estimates at 10 reps by default for exactly that reason."}},{"@type":"Question","name":"Which formula should I choose?","acceptedAnswer":{"@type":"Answer","text":"Epley and Brzycki are the most widely used and validated: Epley reads slightly higher below 10 reps, and the two agree almost exactly at 10. Pick one and stay with it so your progress tracking stays comparable week to week."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="1rm">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>One Rep Max Calculator
+  </div>
+
+  <h1>One Rep Max Calculator</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">A one rep max (1RM) is the heaviest load you can lift for a single, clean repetition with good technique. Testing it with a true maximal attempt is demanding: it needs spotters, a full warm-up ramp and fresh recovery. This calculator estimates the same number from a set you have already done - for example 100 kg for 6 reps - so you can size training loads, plan meet attempts and track progress without grinding out a risky single.</p>
+
+    <section class="tab-panel tool-panel" id="panel-1rm" role="tabpanel" aria-label="One Rep Max Calculator">
+<div class="grid">
+    <div class="card">
+      <label>Exercise
+        <select id="orm-exercise">
+          <optgroup label="Barbell">
+            <option value="bench">Bench Press</option>
+            <option value="squat">Back Squat</option>
+            <option value="front_squat">Front Squat</option>
+            <option value="deadlift">Deadlift</option>
+            <option value="sumo_deadlift">Sumo Deadlift</option>
+            <option value="rdl">Romanian Deadlift</option>
+            <option value="press">Overhead Press</option>
+            <option value="push_press">Push Press</option>
+            <option value="row">Barbell Row</option>
+            <option value="pendlay_row">Pendlay Row</option>
+            <option value="curl">Barbell Curl</option>
+          </optgroup>
+          <optgroup label="Dumbbell">
+            <option value="db_bench">Dumbbell Bench Press</option>
+            <option value="db_incline">Dumbbell Incline Bench</option>
+            <option value="db_press">Dumbbell Shoulder Press</option>
+            <option value="db_row">Dumbbell Row</option>
+            <option value="db_curl">Dumbbell Curl</option>
+          </optgroup>
+          <optgroup label="Bodyweight">
+            <option value="pullups">Weighted Pull-Ups</option>
+            <option value="chin_ups">Weighted Chin-Ups</option>
+            <option value="dips">Weighted Dips</option>
+          </optgroup>
+          <optgroup label="Machine / Other">
+            <option value="legpress">Leg Press</option>
+            <option value="hack_squat">Hack Squat</option>
+            <option value="smith_bench">Smith Machine Bench</option>
+            <option value="lat_pulldown">Lat Pulldown</option>
+            <option value="cable_row">Cable Row</option>
+          </optgroup>
+          <option value="custom">Custom...</option>
+        </select>
+      </label>
+      <label id="orm-custom-wrap" class="hidden">Custom exercise name
+        <input type="text" id="orm-custom" placeholder="e.g. Trap Bar Deadlift">
+      </label>
+      <div id="orm-loadtype-wrap">Load type
+        <select id="orm-loadtype">
+          <option value="barbell">Barbell &mdash; total weight on the bar</option>
+          <option value="per_hand">Dumbbell &mdash; weight per hand</option>
+          <option value="total_load">Dumbbell &mdash; total load (both hands)</option>
+        </select>
+      </div>
+      <label id="orm-bw-wrap" class="hidden">Your bodyweight (<span class="u"></span>)
+        <input type="number" id="orm-bw" step="0.1" min="20" value="80">
+      </label>
+      <label>Weight lifted (<span class="u"></span>)
+        <input type="number" id="orm-weight" step="0.5" min="0.01" value="100">
+      </label>
+      <label>Repetitions completed
+        <input type="number" id="orm-reps" step="1" min="1" max="36" value="5">
+      </label>
+      <label class="checkgrid">
+        <span><input type="checkbox" id="orm-rpe-toggle"> Use RPE / RIR instead of hard reps</span>
+      </label>
+      <div id="orm-rpe-wrap" class="hidden">
+        <label>RPE (6&ndash;10)
+          <select id="orm-rpe">
+            <option value="10">10 &mdash; 0 reps left</option>
+            <option value="9.5">9.5</option>
+            <option value="9">9 &mdash; 1 rep left</option>
+            <option value="8.5">8.5</option>
+            <option value="8" selected>8 &mdash; 2 reps left</option>
+            <option value="7.5">7.5</option>
+            <option value="7">7 &mdash; 3 reps left</option>
+            <option value="6">6 &mdash; 4 reps left</option>
+          </select>
+        </label>
+      </div>
+      <label>Preferred formula
+        <select id="orm-formula"></select>
+      </label>
+      <div class="row no-print">
+        <button id="orm-share-card">Share card (PNG)</button>
+        <button id="orm-pdf">Export PDF</button>
+        <button id="orm-share">Copy link</button>
+        <button id="orm-print">Print</button>
+        <button id="orm-reset">Reset</button>
+      </div>
+      <p id="orm-error" class="error" role="alert"></p>
+      <p class="muted">Estimates become less reliable as repetitions increase. Values above the
+        configured reliability limit are flagged per formula.</p>
+    </div>
+    <div class="card">
+      <div class="big" id="orm-result">&mdash;</div>
+      <p id="orm-result-label" class="muted"></p>
+      <div id="orm-breakdown" class="breakdown"></div>
+      <div class="table-scroll" id="orm-table-wrap"></div>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=1rm">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the One Rep Max Calculator</h2>
+    <ol>
+      <li>Choose the exercise from the dropdown, or type a custom exercise name for anything that is not listed.</li>
+      <li>Pick the load type - barbell (total weight on the bar) or dumbbell, per hand or total - then enter the weight you lifted and the reps you completed with good form.</li>
+      <li>Optionally toggle RPE mode and say how many reps you had left in the tank; the calculator adjusts the estimate for that.</li>
+      <li>Read the estimated 1RM from all seven formulas, plus the percentage table showing what 90, 80, 70 percent and so on correspond to.</li>
+      <li>Share the result as a card, export it, print it, or copy the link - then round the loads you actually use to your real plate increments.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>The calculator implements seven published prediction formulas: Epley (1985), Brzycki (1993), Lombardi, Lander, Mayhew, O'Conner and Wathan. Each one models how load and repetitions trade off, and they agree closely in the low-rep range while drifting apart beyond it. Because all seven run side by side, you can compare estimates instead of trusting a single black-box number, and you can switch your default formula once in the settings.</p>
+    <p>Your 1RM estimate is the backbone of percentage-based training: most proven strength programs are written as percentages of 1RM, so an accurate estimate turns an abstract program into concrete plate numbers on the bar. You can also base the estimate on rate of perceived exertion (RPE) instead of raw reps, and the result carries into every other tool on this site.</p>
+
+    <h2>Worked example</h2>
+    <p>Suppose you squatted 140 kg for 5 solid reps. Epley computes 140 x (1 + 5/30) = 163.3 kg. Brzycki (weight x 36 / (37 - reps)) returns about 162.6 kg for the same set, and Lombardi lands near 167.5 kg - a useful reminder that these are estimates in a band, not exact physics. A sensible training max for percentage work sits near 160 kg, and a first true-max attempt after a peaking block should target 165 kg, not 180.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>How accurate is a 1RM estimate compared to a real max?</summary><p>For sets of 10 reps or fewer, well-validated formulas typically land within about 5 percent of a measured 1RM. Accuracy drops as rep counts rise because fatigue, not just load, starts limiting the set - the settings cap estimates at 10 reps by default for exactly that reason.</p></details>
+      <details><summary>Which formula should I choose?</summary><p>Epley and Brzycki are the most widely used and validated: Epley reads slightly higher below 10 reps, and the two agree almost exactly at 10. Pick one and stay with it so your progress tracking stays comparable week to week.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/percentage-calculator">Percentage Calculator</a><span>Turn your 1RM into a full percentage load chart - standard steps or your own like 72.5 and 87.5 percent, rounded to your plates. Kg and lb, free.</span></li>
+      <li><a href="/tools/training-max-calculator">Training Max Calculator</a><span>Compute a sustainable training max from your true 1RM, with loading at TM percentages and clear guidance on when to reset it. Kg and lb, free.</span></li>
+      <li><a href="/tools/plate-calculator">Plate Calculator</a><span>Work out exactly which plates to load per side for any target weight, including bar weight and kg/lb plate sets. Free, instant, no ads.</span></li>
+      <li><a href="/tools/warm-up-calculator">Warm-Up Calculator</a><span>Generate a warm-up ramp from the empty bar to your work weight: percentage steps, rep counts, rest gaps and plate-aware rounding. Free and instant.</span></li>
+      <li><a href="/tools/rep-max-calculator">Rep Max Calculator</a><span>Predict your max for any rep count from a set you already did, or the load to target from your 1RM. Table from 1 to 20 reps, kg and lb, free.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

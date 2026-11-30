@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk Calculator - Session Tonnage and Volume</title>
+<meta name="description" content="Add every set of a session and get total tonnage, per-entry estimated 1RM and one-click logging to your tracker. Kg and lb, free.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/bulk-calculator">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/bulk-calculator">
+<meta property="og:title" content="Bulk Calculator - Session Tonnage and Volume">
+<meta property="og:description" content="Add every set of a session and get total tonnage, per-entry estimated 1RM and one-click logging to your tracker. Kg and lb, free.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bulk Calculator - Session Tonnage and Volume">
+<meta name="twitter:description" content="Add every set of a session and get total tonnage, per-entry estimated 1RM and one-click logging to your tracker. Kg and lb, free.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bulk Calculator","url":"https://onerepmaxcalculator.me/tools/bulk-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Add every set of a session and get total tonnage, per-entry estimated 1RM and one-click logging to your tracker. Kg and lb, free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Bulk Calculator","item":"https://onerepmaxcalculator.me/tools/bulk-calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What counts as good tonnage?","acceptedAnswer":{"@type":"Answer","text":"There is no absolute answer - tonnage only means something against your own history. Log four to six weeks honestly and compare sessions of the same lift: a rising trend at stable technique is the signal worth chasing."}},{"@type":"Question","name":"Should I track tonnage or estimated 1RM?","acceptedAnswer":{"@type":"Answer","text":"Both, for different jobs: estimated 1RM tracks intensity-side progress, tonnage tracks work capacity. When one rises while the other falls, that usually means the session mix shifted - which is exactly what you want to notice."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="bulk">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Bulk Calculator
+  </div>
+
+  <h1>Bulk Calculator</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">Volume is the variable most lifters feel but never measure. Tonnage - weight times reps, summed across a session - is the simplest honest version of it, and it answers questions effort alone cannot: did this week actually contain more work than last week, and where did it come from?</p>
+
+    <section class="tab-panel tool-panel" id="panel-bulk" role="tabpanel" aria-label="Bulk Calculator">
+<div class="grid-1">
+    <div class="card">
+      <div class="row" style="align-items:end;">
+        <label style="margin:0;">Session formula
+          <select id="bk-formula"></select>
+        </label>
+        <label style="margin:0;">Per-entry formula
+          <select id="bk-mode">
+            <option value="session">Use session formula for all</option>
+            <option value="entry">Allow per-entry formula</option>
+          </select>
+        </label>
+        <button id="bk-add" class="primary">Add entry</button>
+        <button data-copy-table="#bk-table-wrap">Copy</button>
+        <button data-csv-table="#bk-table-wrap" data-filename="bulk-session.csv">Export CSV</button>
+        <button id="bk-log">Log session to tracker</button>
+        <button id="bk-print">Print</button>
+      </div>
+      <div id="bk-entries" style="margin-top:1rem;"></div>
+      <p id="bk-error" class="error" role="alert"></p>
+    </div>
+    <div class="card">
+      <h3>Session results</h3>
+      <div class="table-scroll" id="bk-table-wrap"></div>
+      <p id="bk-summary" class="muted"></p>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=bulk">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Bulk Calculator</h2>
+    <ol>
+      <li>Add an entry for each exercise: weight, reps and sets - the row computes its own tonnage and estimated 1RM as you type.</li>
+      <li>Choose 'Use session formula for all' or allow a per-entry formula for mixed sessions.</li>
+      <li>Read the session results: total tonnage plus per-entry estimates, ready to compare against last week's session.</li>
+      <li>Click 'Log session to tracker' to save it into your training history, or export the session as CSV.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>This bulk calculator is a session accumulator: add an entry for every exercise and set of the session, and it sums the tonnage live while also computing an estimated 1RM for each entry from your chosen formula. Use one formula for the whole session or set it per entry - useful when you mix a squat and a weighted pull-up in the same hour and want each estimated against its own equation.</p>
+    <p>When the session is logged, one click sends the whole thing to the site's tracker so the volume history and the 1RM history live in the same place, and a CSV export covers anything that needs a spreadsheet.</p>
+
+    <h2>Worked example</h2>
+    <p>A squat session of 5 x 5 at 100 kg, 3 x 8 at 80 kg and 3 x 5 at 60 kg adds up to 5,320 kg of tonnage. The 100 kg x 5 row also estimates a 116.7 kg 1RM under Epley - so one screen gives you both the volume story and the strength estimate for the same session.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>What counts as good tonnage?</summary><p>There is no absolute answer - tonnage only means something against your own history. Log four to six weeks honestly and compare sessions of the same lift: a rising trend at stable technique is the signal worth chasing.</p></details>
+      <details><summary>Should I track tonnage or estimated 1RM?</summary><p>Both, for different jobs: estimated 1RM tracks intensity-side progress, tonnage tracks work capacity. When one rises while the other falls, that usually means the session mix shifted - which is exactly what you want to notice.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/1rm-calculator">One Rep Max Calculator</a><span>Estimate your one rep max from any weight and reps set with 7 validated formulas. Kg and lb, percentage table included. Free, instant, no sign-up.</span></li>
+      <li><a href="/tools/percentage-calculator">Percentage Calculator</a><span>Turn your 1RM into a full percentage load chart - standard steps or your own like 72.5 and 87.5 percent, rounded to your plates. Kg and lb, free.</span></li>
+      <li><a href="/tools/program-generator">Program Generator</a><span>Generate a full training block from your maxes in four styles - Linear, 5/3/1, GZCLP, PHUL - with every load computed and exportable as CSV. Free.</span></li>
+      <li><a href="/tools/training-max-calculator">Training Max Calculator</a><span>Compute a sustainable training max from your true 1RM, with loading at TM percentages and clear guidance on when to reset it. Kg and lb, free.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

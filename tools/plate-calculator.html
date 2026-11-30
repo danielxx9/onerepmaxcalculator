@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plate Calculator - Plates Per Side for Any Target Weight</title>
+<meta name="description" content="Work out exactly which plates to load per side for any target weight, including bar weight and kg/lb plate sets. Free, instant, no ads.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/plate-calculator">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/plate-calculator">
+<meta property="og:title" content="Plate Calculator - Plates Per Side for Any Target Weight">
+<meta property="og:description" content="Work out exactly which plates to load per side for any target weight, including bar weight and kg/lb plate sets. Free, instant, no ads.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Plate Calculator - Plates Per Side for Any Target Weight">
+<meta name="twitter:description" content="Work out exactly which plates to load per side for any target weight, including bar weight and kg/lb plate sets. Free, instant, no ads.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Plate Calculator","url":"https://onerepmaxcalculator.me/tools/plate-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Work out exactly which plates to load per side for any target weight, including bar weight and kg/lb plate sets. Free, instant, no ads.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Plate Calculator","item":"https://onerepmaxcalculator.me/tools/plate-calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the plate weight include the bar?","acceptedAnswer":{"@type":"Answer","text":"Yes - always enter the full target including the bar. The calculator subtracts the bar weight itself before computing the per-side plates, which is the single most common plate-math mistake it prevents."}},{"@type":"Question","name":"What if my gym has no change plates?","acceptedAnswer":{"@type":"Answer","text":"Untick the small plates in the inventory list. The calculator then loads the closest reachable total and tells you the exact overshoot or undershoot, so you can adjust the target instead of guessing."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="plate">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Plate Calculator
+  </div>
+
+  <h1>Plate Calculator</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">Loading a barbell is simple arithmetic - target weight minus bar weight, divided by two - but doing it under fatigue between sets, in pounds after training in kilograms, or with a non-standard bar is where mistakes happen. A mis-loaded bar wastes a set at best and, at heavy singles, means attempting a weight you did not plan to lift. This calculator does the plate arithmetic for you: enter the total you want on the bar and it lists the exact plates to hang on each side.</p>
+
+    <section class="tab-panel tool-panel" id="panel-plate" role="tabpanel" aria-label="Plate Calculator">
+<div class="grid">
+    <div class="card">
+      <label>Target total weight (<span class="u"></span>)
+        <input type="number" id="pl-target" step="0.5" min="0" value="100">
+      </label>
+      <label>Bar weight (<span class="u"></span>)
+        <select id="pl-bar"></select>
+      </label>
+      <label>Available plates (count per side)</label>
+      <div id="pl-inventory" class="inv-grid"></div>
+      <div class="row no-print">
+        <button id="pl-reset-inv">Reset inventory</button>
+        <button data-copy-table="#pl-table-wrap">Copy plates</button>
+        <button data-csv-table="#pl-table-wrap" data-filename="plate-loading.csv">Export CSV</button>
+        <button id="pl-share-card">Share card</button>
+        <button id="pl-print">Print</button>
+      </div>
+      <p id="pl-error" class="error" role="alert"></p>
+      <p class="muted">Inventory is stored per unit &mdash; switch units and your kg/lb plate
+        inventories are kept independently.</p>
+    </div>
+    <div class="card">
+      <div class="big" id="pl-result">&mdash;</div>
+      <p id="pl-summary" class="muted"></p>
+      <div id="pl-diagram" class="plate-diagram"></div>
+      <div id="pl-warning"></div>
+      <div class="table-scroll" id="pl-table-wrap"></div>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=plate">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Plate Calculator</h2>
+    <ol>
+      <li>Enter your target total weight (everything on the bar, including the barbell).</li>
+      <li>Pick your bar from the dropdown - 20 kg, 15 kg, 45 lb and other common bars are preloaded.</li>
+      <li>Untick any plate sizes your gym does not actually have; the plan recalculates against what is left.</li>
+      <li>Read the per-side loading list, for example 25, 10, 5 and 2.5 kg per side, then copy, export or print it for your session.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>The calculator handles the two details people forget most often. First, the bar itself weighs something - 20 kg for a men's Olympic bar, 15 kg for a women's bar, 45 lb for a typical gym bar - and every plate computation starts after subtracting it. Second, available plate sizes differ between gyms and between kg and lb sets, so the loading plan is computed against the plate inventory you select, and it tells you when a target weight is not achievable with the plates chosen instead of silently rounding.</p>
+
+    <h2>Worked example</h2>
+    <p>Target: 122.5 kg total on a 20 kg bar. Per side you need (122.5 - 20) / 2 = 51.25 kg. With a standard kg set that loads as 25 + 25 + 1.25 per side, or 25 + 20 + 5 + 1.25 if your gym is short on 25s. Without any 1.25 kg change plates the closest reachable totals are 120 and 125 kg - the calculator shows that instead of pretending.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>Does the plate weight include the bar?</summary><p>Yes - always enter the full target including the bar. The calculator subtracts the bar weight itself before computing the per-side plates, which is the single most common plate-math mistake it prevents.</p></details>
+      <details><summary>What if my gym has no change plates?</summary><p>Untick the small plates in the inventory list. The calculator then loads the closest reachable total and tells you the exact overshoot or undershoot, so you can adjust the target instead of guessing.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/percentage-calculator">Percentage Calculator</a><span>Turn your 1RM into a full percentage load chart - standard steps or your own like 72.5 and 87.5 percent, rounded to your plates. Kg and lb, free.</span></li>
+      <li><a href="/tools/warm-up-calculator">Warm-Up Calculator</a><span>Generate a warm-up ramp from the empty bar to your work weight: percentage steps, rep counts, rest gaps and plate-aware rounding. Free and instant.</span></li>
+      <li><a href="/tools/plate-loader">Smart Plate Loader</a><span>Enter your top set and your program's percentage scheme - the loader lists plates per side for every set of the session, collars and bar included. Free.</span></li>
+      <li><a href="/tools/weight-converter">Weight Conversion Calculator</a><span>Convert any barbell load between kilograms and pounds with adjustable precision, plus a quick kg/lb/stone reference table. Free and instant.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>

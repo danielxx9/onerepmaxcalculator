@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Readiness-Adjusted 1RM - Loads That Match Your Day</title>
+<meta name="description" content="Enter the set you planned and how you actually feel - sleep, stress, soreness - and get today's working loads adjusted to match. Kg and lb, free.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://onerepmaxcalculator.me/tools/readiness-calculator">
+<meta name="theme-color" content="#a83b1e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23a83b1e'/%3E%3Crect x='12' y='44' width='76' height='12' rx='3' fill='%23f5e3da'/%3E%3Crect x='20' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3Crect x='67' y='26' width='13' height='48' rx='4' fill='%23f5e3da'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onerepmaxcalculator.me/tools/readiness-calculator">
+<meta property="og:title" content="Readiness-Adjusted 1RM - Loads That Match Your Day">
+<meta property="og:description" content="Enter the set you planned and how you actually feel - sleep, stress, soreness - and get today's working loads adjusted to match. Kg and lb, free.">
+<meta property="og:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ORM Calc — free strength calculators and guides">
+<meta property="og:site_name" content="ORM Calc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Readiness-Adjusted 1RM - Loads That Match Your Day">
+<meta name="twitter:description" content="Enter the set you planned and how you actually feel - sleep, stress, soreness - and get today's working loads adjusted to match. Kg and lb, free.">
+<meta name="twitter:image" content="https://onerepmaxcalculator.me/og-image.jpg">
+<meta name="twitter:image:alt" content="ORM Calc — free strength calculators and guides">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Readiness-Adjusted 1RM","url":"https://onerepmaxcalculator.me/tools/readiness-calculator","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Enter the set you planned and how you actually feel - sleep, stress, soreness - and get today's working loads adjusted to match. Kg and lb, free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","publisher":{"@type":"Organization","name":"ORM Calc","url":"https://onerepmaxcalculator.me/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://onerepmaxcalculator.me/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://onerepmaxcalculator.me/tools/"},{"@type":"ListItem","position":3,"name":"Readiness-Adjusted 1RM","item":"https://onerepmaxcalculator.me/tools/readiness-calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is adjusting loads down 'going soft'?","acceptedAnswer":{"@type":"Answer","text":"No - it is protecting the goal the sheet was written for. A session at 90 percent of plan on a bad day preserves technique and progress far better than a failed or ground set at 100 percent; the plan resumes intact on the next good day."}},{"@type":"Question","name":"Should the sliders override how the warm-up actually feels?","acceptedAnswer":{"@type":"Answer","text":"They are inputs, not verdicts. If the ramp moves better than the sliders predicted, repeat its predecessor instead of jumping straight to the adjusted top set; if the ramp feels heavy even at 50 percent, cut deeper. The tool starts the conversation - the bar finishes it."}}]}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/script.js" defer></script>
+</head>
+<body data-tool="readiness">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="page-header">
+  <a href="/">One Rep Max &amp; Strength Calculators</a>
+</header>
+
+<main id="main" class="page-main">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>&rsaquo;</span><a href="/tools/">Tools</a><span>&rsaquo;</span>Readiness-Adjusted 1RM
+  </div>
+
+  <h1>Readiness-Adjusted 1RM</h1>
+  <p class="tool-meta muted">Free &middot; no account &middot; runs entirely in your browser</p>
+
+  <p class="lead">Every training sheet is written for the lifter you are on your best day. On the other days - short sleep, high stress, soreness that has not cleared - following it anyway is how prescribed weights turn into grinders and grinders turn into setbacks.</p>
+
+    <section class="tab-panel tool-panel" id="panel-readiness" role="tabpanel" aria-label="Readiness-Adjusted 1RM">
+<div class="grid">
+    <div class="card">
+      <h3>Today's top set</h3>
+      <label>Weight lifted (<span class="u"></span>)<input type="number" id="rd-weight" step="0.5" min="1" value="140"></label>
+      <label>Reps<input type="number" id="rd-reps" step="1" min="1" max="12" value="3"></label>
+      <label>RPE (how hard it felt, 6&ndash;10)
+        <select id="rd-rpe">
+          <option value="10">10 &mdash; nothing left</option><option value="9.5">9.5</option>
+          <option value="9">9 &mdash; 1 rep left</option><option value="8.5">8.5</option>
+          <option value="8" selected>8 &mdash; 2 reps left</option><option value="7.5">7.5</option>
+          <option value="7">7 &mdash; 3 reps left</option><option value="6">6 &mdash; 4 reps left</option>
+        </select>
+      </label>
+      <h3>How do you feel? (1 = poor, 5 = great)</h3>
+      <label>Sleep <output id="rd-sleep-o">3</output><input type="range" id="rd-sleep" min="1" max="5" value="3"></label>
+      <label>Stress (5 = relaxed) <output id="rd-stress-o">3</output><input type="range" id="rd-stress" min="1" max="5" value="3"></label>
+      <label>Soreness (5 = fresh) <output id="rd-sore-o">3</output><input type="range" id="rd-sore" min="1" max="5" value="3"></label>
+      <label>Rounding increment (<span class="u"></span>)<input type="number" id="rd-round" step="0.25" min="0.25" value="2.5"></label>
+      <p id="rd-error" class="error" role="alert"></p>
+    </div>
+    <div class="card">
+      <div class="big" id="rd-result">&mdash;</div>
+      <p id="rd-summary" class="muted"></p>
+      <div class="meter" aria-hidden="true"><i id="rd-meter" style="width:50%"></i></div>
+      <div id="rd-table-wrap" style="margin-top:.8rem;"></div>
+      <p class="muted" style="font-size:.8rem;">Estimated 1RM = weight &times; %1RM for (reps + reps in reserve). Readiness adjusts today's targets by &minus;8% to +4%. These are estimates, not medical advice.</p>
+    </div>
+  </div>
+    </section>
+
+  <div class="cta-box">
+    <h3>Want everything in one screen?</h3>
+    <p>This tool also runs inside the full calculator app, with shared kg/lb settings and all 35 tools on tabs.</p>
+    <a class="cta-button" href="/#tab=readiness">Open it in the full calculator &rarr;</a>
+  </div>
+
+  <section class="seo-content">
+    <h2>How to use the Readiness-Adjusted 1RM</h2>
+    <ol>
+      <li>Enter the working set you had planned: weight, reps and the RPE it is supposed to feel like.</li>
+      <li>Set the three readiness sliders honestly - sleep, stress and soreness - from how you actually feel today.</li>
+      <li>Read your adjusted working load, rounded to your plate increments.</li>
+      <li>Train to the adjusted number; if the warm-up ramp feels better than the sliders predicted, repeat its predecessor set instead of jumping straight back up.</li>
+    </ol>
+
+    <h2>Why this tool matters</h2>
+    <p>This readiness-adjusted 1RM calculator meets the day where it is. You enter the working set you had planned (weight and reps) and your RPE for it, which gives a running estimate of your current max; then three sliders - sleep quality, stress and soreness - scale that estimate up or down to reflect how you actually arrived at the bar today. The output is today's working load, rounded to your plates, with the adjustment visible rather than hidden.</p>
+    <p>Used honestly, it replaces the two bad habits around programmed loads: pushing through a bad day to protect the sheet's ego, and cutting loads arbitrarily out of vague caution. The sliders make the adjustment explicit and reversible - you can compare what the day would have prescribed against what it actually prescribed.</p>
+
+    <h2>Worked example</h2>
+    <p>A planned 140 kg x 3 at RPE 9 estimates a current 1RM of about 158.7 kg. A rough night and a stressful week pull the readiness adjustment to about 90 percent, so the day's top working load lands near 142.5 kg instead of 145 - a small, honest trim that keeps the session productive instead of turning the last set into a grinder.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>Is adjusting loads down 'going soft'?</summary><p>No - it is protecting the goal the sheet was written for. A session at 90 percent of plan on a bad day preserves technique and progress far better than a failed or ground set at 100 percent; the plan resumes intact on the next good day.</p></details>
+      <details><summary>Should the sliders override how the warm-up actually feels?</summary><p>They are inputs, not verdicts. If the ramp moves better than the sliders predicted, repeat its predecessor instead of jumping straight to the adjusted top set; if the ramp feels heavy even at 50 percent, cut deeper. The tool starts the conversation - the bar finishes it.</p></details>
+    </div>
+  </section>
+
+  <section class="related-tools">
+    <h2>Related strength tools</h2>
+<ul>
+      <li><a href="/tools/velocity-1rm-calculator">Velocity-Based 1RM</a><span>Estimate your 1RM from bar speed: log load and mean velocity per set against your lift's minimum-velocity threshold. Free.</span></li>
+      <li><a href="/tools/recovery-score">Fatigue & Recovery Score</a><span>Score fatigue across sleep, soreness, stress, motivation and your last session's effort, and see when a deload actually pays for itself. Free, no account.</span></li>
+      <li><a href="/tools/1rm-calculator">One Rep Max Calculator</a><span>Estimate your one rep max from any weight and reps set with 7 validated formulas. Kg and lb, percentage table included. Free, instant, no sign-up.</span></li>
+      <li><a href="/tools/percentage-calculator">Percentage Calculator</a><span>Turn your 1RM into a full percentage load chart - standard steps or your own like 72.5 and 87.5 percent, rounded to your plates. Kg and lb, free.</span></li>
+      <li><a href="/tools/">All strength calculators</a><span>The full directory, grouped by category</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="page-footer-inner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; padding: 3rem 24px 2rem;">
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Resources</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/articles/">Articles & Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/glossary">Glossary</a></li>
+        <li><a href="/federations">Federations</a></li>
+        <li><a href="/data-sources">Data & Formulas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Company</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/donate" style="color: var(--accent); font-weight: 600;">Donate ❤️</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: 1rem; margin-bottom: 1rem;">Legal</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/disclaimer">Disclaimer</a></li>
+        <li><a href="/cookie-policy">Cookie Policy</a></li>
+        <li><a href="/dmca">DMCA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; border-top: 1px solid var(--line); padding: 1.5rem; font-size: 0.85rem; color: var(--muted);">
+    <p>© 2026 ORM Calc. Estimates only &mdash; not medical advice. Your data stays on your device.</p>
+  </div>
+</footer>
+</body>
+</html>
